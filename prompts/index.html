@@ -5,49 +5,63 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Prompts | Aretê Negócios e Patrimônio</title>
+  <link rel="icon" type="image/svg+xml" href="../icon.svg">
+  <link rel="stylesheet" href="../assets/index-BRlkFhtf.css">
   <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; color: #202823; background: #f6f6f2; font: 1rem/1.6 Inter, system-ui, sans-serif; }
-    header { background: #23362e; color: white; }
-    header div, main { width: min(66rem, calc(100% - 2.5rem)); margin-inline: auto; }
-    header div { padding-block: 1rem; }
-    main { padding-block: clamp(2.5rem, 7vw, 5rem); }
-    h1, h2 { font-family: Merriweather, Georgia, serif; line-height: 1.2; }
-    h1 { font-size: clamp(2.25rem, 5vw, 3.625rem); margin: 0 0 2rem; }
-    h2 { font-size: 1.35rem; margin: 0; }
-    ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; padding: 0; list-style: none; }
-    li { display: flex; flex-direction: column; align-items: flex-start; padding: 1.5rem; background: white; border: 1px solid #d4dad4; border-radius: .75rem; }
-    p { margin: .75rem 0; }
-    .format { color: #4b5b51; font-size: .875rem; padding-bottom: .75rem; }
-    a { margin-top: auto; display: inline-block; border-radius: .375rem; padding: .55rem .85rem; background: #23362e; color: white; font-weight: 600; text-decoration: none; }
-    a:hover { background: #3d554a; }
-    a:focus-visible { outline: 2px solid #23362e; outline-offset: 4px; }
+    .prompts-hero-content { padding-block: clamp(3rem, 8vw, 7rem) clamp(3.5rem, 8vw, 7rem); }
+    .prompts-title { font-size: clamp(2.75rem, 7vw, 4.5rem); }
+    .prompts-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 900px) { .prompts-grid { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { animation: none; opacity: 1; transform: none; }
+      .transition-all, .transition-colors { transition: none; }
+    }
   </style>
 </head>
 <body>
-  <header><div>Aretê Negócios e Patrimônio</div></header>
-  <main>
-    <h1>Prompts</h1>
-    <ul>
-      <li>
-        <h2>Fluxogramas interativos</h2>
-        <p>Criação de fluxogramas BPMN com raias, decisões e conectores em 90°.</p>
-        <p class="format">Markdown · Versão reconstruída</p>
-        <a href="prompt_padrao_fluxogramas_interativos.md" download aria-label="Baixar prompt de fluxogramas interativos">Baixar prompt</a>
-      </li>
-      <li>
-        <h2>Memoriais descritivos</h2>
-        <p>Documentação de etapas, responsáveis e regras a partir de um processo validado.</p>
-        <p class="format">Markdown · Versão reconstruída</p>
-        <a href="prompt_memoriais_descritivos.md" download aria-label="Baixar prompt de memoriais descritivos">Baixar prompt</a>
-      </li>
-      <li>
-        <h2>Mapas de jornada</h2>
-        <p>Adaptação do mapa-base ao conteúdo e ao Design System da empresa.</p>
-        <p class="format">TXT · Original em inglês</p>
-        <a href="journey_map_prompt_claude.txt" download aria-label="Baixar prompt de mapas de jornada">Baixar prompt</a>
-      </li>
-    </ul>
+  <div class="relative overflow-hidden bg-navy-deep grain">
+    <div class="absolute inset-0 bg-gradient-aubergine" aria-hidden="true"></div>
+    <img src="../assets/hero-sailboat-DMdKS7mQ.jpg" alt="" width="1920" height="1280"
+      class="absolute inset-0 h-full w-full object-cover object-center opacity-30 mix-blend-luminosity scale-[1.45] translate-x-[16%] origin-center">
+    <div class="absolute inset-0 bg-gradient-to-r from-navy-deep/78 via-navy-deep/25 to-transparent" aria-hidden="true"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-navy-deep/88" aria-hidden="true"></div>
+    <header class="relative z-10">
+      <div class="container-boutique flex items-center justify-between py-5">
+        <a href="../" aria-label="Aretê Negócios e Patrimônio, início">
+          <img src="../assets/logo-arete-light.png" alt="Aretê Negócios e Patrimônio" width="279" height="80" class="h-10 md:h-12 w-auto">
+        </a>
+      </div>
+    </header>
+    <div class="relative z-10 container-boutique prompts-hero-content text-navy-foreground">
+      <h1 class="display prompts-title reveal">Prompts</h1>
+      <p class="reveal reveal-delay-2 mt-6 text-navy-foreground/68">
+        Baixe os modelos de fluxogramas, memoriais e mapas de jornada.
+      </p>
+    </div>
+  </div>
+  <main class="bg-background py-16">
+    <div class="container-boutique">
+      <ul class="prompts-grid grid gap-px bg-border border border-border reveal reveal-delay-2">
+      <li class="flex flex-col bg-background p-8 md:p-10 transition-colors duration-500 hover:bg-surface">
+        <h2 class="font-serif text-2xl font-light mb-4">Fluxogramas interativos</h2>
+        <p class="text-muted-foreground leading-relaxed">Criação de fluxogramas BPMN com raias, decisões e conectores em 90°.</p>
+        <p class="text-sm text-muted-foreground mt-4 mb-8">Markdown · Versão reconstruída</p>
+        <a class="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium ring-offset-background transition-all duration-500 ease-out-expo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 tracking-[0.18em] uppercase rounded-none bg-foreground text-background hover:bg-terracotta hover:text-navy-foreground h-11 px-8 text-xs mt-auto self-start" href="prompt_padrao_fluxogramas_interativos.md" download aria-label="Baixar prompt de fluxogramas interativos">Baixar prompt</a>
+            </li>
+      <li class="flex flex-col bg-background p-8 md:p-10 transition-colors duration-500 hover:bg-surface">
+        <h2 class="font-serif text-2xl font-light mb-4">Memoriais descritivos</h2>
+        <p class="text-muted-foreground leading-relaxed">Documentação de etapas, responsáveis e regras a partir de um processo validado.</p>
+        <p class="text-sm text-muted-foreground mt-4 mb-8">Markdown · Versão reconstruída</p>
+        <a class="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium ring-offset-background transition-all duration-500 ease-out-expo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 tracking-[0.18em] uppercase rounded-none bg-foreground text-background hover:bg-terracotta hover:text-navy-foreground h-11 px-8 text-xs mt-auto self-start" href="prompt_memoriais_descritivos.md" download aria-label="Baixar prompt de memoriais descritivos">Baixar prompt</a>
+            </li>
+      <li class="flex flex-col bg-background p-8 md:p-10 transition-colors duration-500 hover:bg-surface">
+        <h2 class="font-serif text-2xl font-light mb-4">Mapas de jornada</h2>
+        <p class="text-muted-foreground leading-relaxed">Adaptação do mapa-base ao conteúdo e ao Design System da empresa.</p>
+        <p class="text-sm text-muted-foreground mt-4 mb-8">TXT · Original em inglês</p>
+        <a class="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium ring-offset-background transition-all duration-500 ease-out-expo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 tracking-[0.18em] uppercase rounded-none bg-foreground text-background hover:bg-terracotta hover:text-navy-foreground h-11 px-8 text-xs mt-auto self-start" href="journey_map_prompt_claude.txt" download aria-label="Baixar prompt de mapas de jornada">Baixar prompt</a>
+            </li>
+      </ul>
+    </div>
   </main>
 </body>
 </html>
