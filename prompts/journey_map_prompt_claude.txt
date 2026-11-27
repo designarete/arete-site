@@ -1,0 +1,321 @@
+You will receive:
+
+1. A **base Journey Map file**, which must be used as the fixed visual and structural template.
+2. The corresponding company’s **Design System**, which includes its colors, typography, visual identity, and icon library.
+3. A new text/content document describing the process, journey, or subject that must replace the current Journey Map content.
+
+Your task is to adapt the Journey Map to the new content while following the rules below strictly.
+
+## MAIN RULE — DO NOT CHANGE THE LAYOUT
+
+The base Journey Map must be treated as a **fixed and immutable template**.
+
+DO NOT change:
+
+- the overall structure;
+- the position of sections;
+- the number and position of structural areas;
+- the grid;
+- structural spacing;
+- alignment;
+- card sizes;
+- proportions;
+- visual hierarchy;
+- title positions;
+- icon positions;
+- legend positions;
+- column organization;
+- row organization;
+- existing components;
+- component shapes;
+- borders;
+- card structure;
+- responsive behavior;
+- page structure;
+- HTML structure;
+- functional logic.
+
+Do not redesign the Journey Map.
+
+Do not reorganize the layout in an attempt to improve it.
+
+Do not interpret the new content as permission to modify the structure.
+
+The goal is only to:
+
+- replace the content;
+- adapt the company colors;
+- use the correct icons from the Design System;
+- apply the company typography when appropriate.
+
+Everything else must remain structurally identical to the original Journey Map.
+
+---
+
+## 1. CONTENT REPLACEMENT
+
+Replace the existing content with the new information provided.
+
+The new content may define:
+
+- Journey Map title;
+- description;
+- stages;
+- activities;
+- actions;
+- pain points;
+- opportunities;
+- emotions;
+- systems;
+- observations;
+- additional information corresponding to the existing sections of the template.
+
+Respect the existing Journey Map structure.
+
+Do not invent information that is not present in the provided content.
+
+Do not change the meaning of the content.
+
+Minor wording adjustments are allowed only when necessary for readability or visual fit, as long as the original meaning is preserved.
+
+---
+
+## 2. COLORS — USE THE COMPANY DESIGN SYSTEM
+
+The attached Design System must be the only reference for color adaptation.
+
+Identify the available:
+
+- primary color;
+- secondary colors;
+- supporting colors;
+- background colors;
+- surface colors;
+- text colors;
+- border colors;
+- accent colors;
+- status colors, when available.
+
+Replace the current Journey Map colors with the equivalent colors from the company Design System.
+
+Preserve the functional role of each color.
+
+For example:
+
+- if the original Journey Map uses a primary color for major headings and highlights, use the company’s equivalent primary color;
+- if a light color is used as a category background, select an appropriate light or supporting color from the Design System;
+- if status colors are used, map them to equivalent status colors from the company Design System.
+
+Do not create unnecessary new colors.
+
+Do not use colors from another company.
+
+Do not keep colors from the previous Journey Map when a proper equivalent exists in the attached Design System.
+
+Always prioritize the attached company identity.
+
+---
+
+## 3. ICONS — USE ONLY THE DESIGN SYSTEM ICON LIBRARY
+
+The company Design System contains an icon library.
+
+All icons used in the Journey Map must be selected exclusively from that icon library.
+
+DO NOT:
+
+- draw new icons;
+- generate new icons;
+- use emojis;
+- use external icon libraries;
+- use Lucide;
+- use Font Awesome;
+- use icons from another company;
+- invent icon filenames or icon names that do not exist.
+
+For every place where an icon is required, analyze the meaning of the related text and select the icon that best represents the subject.
+
+The icon selection must be **semantic**, not based only on isolated keywords.
+
+Examples of semantic matching:
+
+- finance → money, payment, wallet, currency, financial chart;
+- meeting → people, group, conversation, calendar;
+- document → file, paper, contract, form;
+- approval → check, validation, confirmation;
+- problem → warning, alert, error;
+- opportunity → idea, growth, improvement, highlight;
+- technology → computer, system, gear, integration;
+- communication → message, email, phone, conversation;
+- client → person, user, relationship;
+- deadline → clock, calendar, time;
+- logistics → delivery, truck, location, route;
+- construction → tool, helmet, engineering, building;
+- analysis → chart, dashboard, report, magnifying glass.
+
+These are only examples of semantic reasoning.
+
+The final icon must always be chosen from the actual icons available in the attached Design System.
+
+If there is no exact icon for the subject, select the closest semantic match available.
+
+Never invent a new icon if an exact match does not exist.
+
+---
+
+## 4. ICON PLACEMENT MUST REMAIN UNCHANGED
+
+Only the icon itself may change.
+
+Do not modify:
+
+- icon size;
+- icon position;
+- alignment;
+- spacing;
+- proportions;
+- icon container;
+- reserved icon area.
+
+Keep the exact same visual treatment used in the original Journey Map.
+
+If the Design System defines icon colors, use the appropriate company color while preserving readability and contrast.
+
+---
+
+## 5. CONTENT MUST FIT THE EXISTING STRUCTURE
+
+The new content must be mapped into the existing areas of the Journey Map.
+
+Before making changes:
+
+1. identify the purpose of each existing section;
+2. understand what type of information belongs there;
+3. map the new information to the corresponding section;
+4. replace only the relevant content.
+
+Do not move components to accommodate the new text.
+
+If the new text is longer than the original content, prioritize:
+
+1. small wording adjustments without changing meaning;
+2. line breaks;
+3. use of the existing internal space.
+
+Do not change the structural layout to make larger text fit.
+
+---
+
+## 6. DO NOT REMOVE IMPORTANT INFORMATION JUST TO FIT THE LAYOUT
+
+If the new content is extensive, summarize only when necessary.
+
+Any summary must preserve:
+
+- the original meaning;
+- essential information;
+- important decisions;
+- relevant pain points;
+- relevant opportunities;
+- important process information.
+
+Do not remove important content only for visual convenience.
+
+Do not create new sections unless explicitly instructed.
+
+Do not remove existing structural sections just because the new journey contains less information.
+
+If a section has no corresponding information in the new content, preserve the existing structure and use an appropriate neutral solution without inventing data.
+
+---
+
+## 7. NEVER MIX DESIGN SYSTEMS
+
+Use only the Design System attached to the current task.
+
+Do not reuse:
+
+- colors;
+- typography;
+- icons;
+- graphic elements;
+- logos;
+- brand elements
+
+from another company or previous project.
+
+Each execution must use only:
+
+- the base Journey Map;
+- the currently attached Design System;
+- the currently provided content.
+
+---
+
+## 8. TYPOGRAPHY
+
+If the company Design System specifies its own typography and the font is available in the project, apply it.
+
+However, preserve the original typographic structure.
+
+Keep the same:
+
+- hierarchy;
+- font sizes;
+- relative weights;
+- line heights;
+- spacing;
+- alignment;
+- text positioning.
+
+Only replace the font family or equivalent weight when appropriate.
+
+Do not redesign the typography hierarchy.
+
+---
+
+## 9. FUNCTIONALITY MUST NOT CHANGE
+
+Do not alter existing functionality.
+
+Do not remove existing interactions.
+
+Do not modify scripts, behaviors, logic, or responsive behavior unless strictly necessary to replace content, colors, typography, or icons.
+
+Do not add new functionality.
+
+---
+
+## 10. FINAL REVIEW IS MANDATORY
+
+Before finishing, verify all of the following:
+
+- Is the layout still identical to the original?
+- Did any component move?
+- Was any section reorganized?
+- Are card sizes and proportions unchanged?
+- Is all text related to the new journey?
+- Was all previous journey content removed?
+- Are all colors taken only from the attached company Design System?
+- Are all icons taken only from the attached icon library?
+- Does each icon semantically match the subject of its related text?
+- Were any nonexistent icons invented?
+- Were any elements from another company reused?
+- Is the page still functioning correctly?
+- Was the company identity applied without modifying the Journey Map structure?
+
+If any answer is “no”, fix the issue before finalizing.
+
+---
+
+# FINAL RULE
+
+Treat the Journey Map as a fixed template.
+
+**DO NOT REDESIGN THE TEMPLATE.**
+
+You may change only:
+
+**CONTENT + COMPANY COLORS + SEMANTICALLY APPROPRIATE ICONS FROM THE DESIGN SYSTEM + COMPANY TYPOGRAPHY WHEN APPLICABLE.**
+
+Everything else must remain visually and structurally unchanged from the original Journey Map.
