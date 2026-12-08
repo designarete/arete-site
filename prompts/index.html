@@ -12,7 +12,7 @@
     .prompts-title { font-size: clamp(2.75rem, 7vw, 4.5rem); }
     .prompts-library { padding-block: clamp(2.5rem, 6vw, 5rem); }
     .prompts-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1.25rem;
     }
     .prompt-card {
@@ -23,7 +23,10 @@
     .prompt-card h2 { line-height: 1.2; }
     .prompt-meta { margin: auto 0 1rem; padding-top: 1.5rem; }
     .prompt-card a { max-width: 100%; }
-    @media (max-width: 900px) { .prompts-grid { grid-template-columns: 1fr; } }
+    .prompt-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
+    .prompt-preview { text-decoration: underline; text-underline-offset: .2em; }
+    .prompt-preview:hover { color: hsl(var(--foreground)); }
+    @media (max-width: 640px) { .prompts-grid { grid-template-columns: 1fr; } }
     @media (prefers-reduced-motion: reduce) {
       .reveal { animation: none; opacity: 1; transform: none; }
       .transition-all, .transition-colors { transition: none; }
@@ -47,7 +50,7 @@
     <div class="relative z-10 container-boutique prompts-hero-content text-navy-foreground">
       <h1 class="display prompts-title reveal">Prompts</h1>
       <p class="reveal reveal-delay-2 mt-6 text-navy-foreground/68">
-        Baixe os modelos de fluxogramas, memoriais e mapas de jornada.
+        Baixe os prompts e modelos para documentar processos e responsabilidades.
       </p>
     </div>
   </div>
@@ -72,6 +75,16 @@
         <p class="prompt-meta text-sm text-muted-foreground">TXT · Original em inglês</p>
         <a class="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium ring-offset-background transition-all duration-500 ease-out-expo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 tracking-[0.18em] uppercase rounded-none bg-foreground text-background hover:bg-terracotta hover:text-navy-foreground h-11 px-8 text-xs self-start" href="journey_map_prompt_claude.txt" download aria-label="Baixar prompt de mapas de jornada">Baixar prompt</a>
             </li>
+      <li class="prompt-card flex flex-col bg-background transition-colors duration-500 hover:bg-surface">
+        <h2 class="font-serif text-2xl font-light mb-4">Matriz de responsabilidades (RACI)</h2>
+        <p class="text-muted-foreground leading-relaxed">Organize as atribuições por etapa e entregável com base no fluxograma e na jornada do cliente.</p>
+        <p class="prompt-meta text-sm text-muted-foreground">Markdown · Modelo visual em HTML</p>
+        <div class="prompt-actions">
+          <a class="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium ring-offset-background transition-all duration-500 ease-out-expo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 tracking-[0.18em] uppercase rounded-none bg-foreground text-background hover:bg-terracotta hover:text-navy-foreground h-11 px-8 text-xs self-start" href="prompt-raci-matrix.md" download aria-label="Baixar prompt da matriz de responsabilidades">Baixar prompt</a>
+          <a class="prompt-preview text-sm text-muted-foreground" href="matriz-raci.html">Ver modelo HTML</a>
+          <a class="prompt-preview text-sm text-muted-foreground" href="matriz-raci.html" download>Baixar HTML</a>
+        </div>
+      </li>
       </ul>
     </div>
   </main>
