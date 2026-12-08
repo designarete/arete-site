@@ -41,6 +41,7 @@ h1, h2, p { margin: 0; }
 .kp .card { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; padding: 13px 15px; min-height: 62px; }
 .kp .card b { min-width: 42px; text-align: center; padding: 5px 8px; border-radius: 8px; background: var(--soft); font-size: 22px; line-height: 1.2; }
 .kp .card span { color: var(--muted); font-weight: 600; font-size: 12px; }
+.summary { margin-bottom: 16px; }
 .panel { overflow: hidden; }
 .panel-head { padding: 14px 17px; border-bottom: 1px solid var(--line); }
 h2 { color: var(--brand); font-size: 15px; letter-spacing: -.015em; }
@@ -92,20 +93,21 @@ h2 { color: var(--brand); font-size: 15px; letter-spacing: -.015em; }
 .alert p, .ft { font-size: 11px; color: var(--muted); }
 .alert p { margin-top: 9px; }
 .ft { text-align: right; border-top: 1px solid var(--line); margin-top: 18px; padding-top: 10px; }
-@media screen and (min-width: 1440px) {
+@media screen and (min-width: 1240px) {
   #stage {
     max-width: 1660px;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 300px;
-    grid-template-rows: auto auto 1fr auto;
+    grid-template-columns: 300px minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
     gap: 16px;
     align-items: start;
   }
   .hd, .ft { grid-column: 1 / -1; }
-  .panel { grid-area: 2 / 1 / 4 / 2; min-width: 0; }
-  .kp { grid-area: 2 / 2; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; }
+  .summary { grid-area: 2 / 1; min-width: 0; margin: 0; }
+  .panel { grid-area: 2 / 2; min-width: 0; }
+  .kp { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0 0 10px; }
   .kp .card { padding: 10px; gap: 6px; }
-  .side { grid-area: 3 / 2; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 0; }
+  .side { grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 0; }
   .mx { min-width: 1000px; }
   .ft { margin-top: 0; }
 }
@@ -144,7 +146,14 @@ h2 { color: var(--brand); font-size: 15px; letter-spacing: -.015em; }
     </div>
     <div class="brand" id="brand"></div>
   </header>
-  <section class="kp" id="kp" aria-label="Indicadores das entregas"></section>
+  <aside class="summary" aria-label="Acompanhamento das entregas">
+    <section class="kp" id="kp" aria-label="Indicadores das entregas"></section>
+    <div class="side">
+      <section class="card"><h2>Status das entregas</h2><div id="sts"></div></section>
+      <section class="card"><h2>Responsáveis por fase</h2><div id="bars"></div><div class="lg" id="flg"></div></section>
+      <section class="card alert" id="pend"></section>
+    </div>
+  </aside>
   <section class="panel" aria-labelledby="matrix-title">
     <div class="panel-head">
       <h2 id="matrix-title">Entregas por fase</h2>
@@ -153,11 +162,6 @@ h2 { color: var(--brand); font-size: 15px; letter-spacing: -.015em; }
       <table class="mx" id="mx" aria-labelledby="matrix-title"></table>
     </div>
   </section>
-  <aside class="side" aria-label="Acompanhamento das entregas">
-    <section class="card"><h2>Status das entregas</h2><div id="sts"></div></section>
-    <section class="card"><h2>Responsáveis por fase</h2><div id="bars"></div><div class="lg" id="flg"></div></section>
-    <section class="card alert" id="pend"></section>
-  </aside>
   <footer class="ft" id="foot"></footer>
 </main>
 
