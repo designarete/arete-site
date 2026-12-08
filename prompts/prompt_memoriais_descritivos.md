@@ -13,6 +13,12 @@ Elabore um memorial descritivo em português do Brasil usando o fluxograma valid
 5. Decisões, exceções e retornos. Para cada decisão, detalhe as condições e o destino de cada caminho. Inclua regras, prazos e indicadores somente quando constarem nas fontes.
 6. Pendências de validação com os pontos ausentes ou contraditórios que precisam ser confirmados pelo responsável pelo processo.
 
+## Páginas de apoio e vínculo com o fluxograma
+
+Inclua apresentação do processo, melhoria contínua, ciclo do processo, guia de leitura e legenda visual dos símbolos. Use os mesmos códigos, nomes e raias do fluxograma nos cabeçalhos das fichas. Explique na saída esperada o destino de cada caminho de decisão e o ponto de retorno, quando houver.
+
+Distribua os símbolos na legenda. Nas fichas, use o cabeçalho da atividade seguido dos campos de objetivo, execução, entradas e saídas. Inclua o checklist documental quando aplicável e uma página de encerramento. Use campos provisórios no modelo base quando os dados da empresa ainda não tiverem sido informados.
+
 ## Redação e revisão
 
 Use verbos de ação, parágrafos curtos e tabelas quando ajudarem a consultar etapas ou responsabilidades. Adote a identidade visual e a hierarquia do modelo fornecido. Mantenha avisos de uso interno e rodapés quando previstos no modelo.
