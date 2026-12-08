@@ -8,6 +8,10 @@
   <link rel="icon" type="image/svg+xml" href="../icon.svg">
   <link rel="stylesheet" href="../assets/index-BRlkFhtf.css">
   <style>
+    .prompts-hero-image { width: 132%; max-width: none; object-position: 50% 74%; }
+    @media (max-width: 640px) {
+      .prompts-hero-image { width: 100%; object-position: 48% 72%; }
+    }
     .prompts-hero-content { padding-block: clamp(3rem, 8vw, 7rem) clamp(3.5rem, 8vw, 7rem); }
     .prompts-title { font-size: clamp(2.75rem, 7vw, 4.5rem); }
     .prompts-library { padding-block: clamp(2.5rem, 6vw, 5rem); }
@@ -36,8 +40,8 @@
 <body>
   <div class="relative overflow-hidden bg-navy-deep grain">
     <div class="absolute inset-0 bg-gradient-aubergine" aria-hidden="true"></div>
-    <img src="../assets/hero-sailboat-DMdKS7mQ.jpg" alt="" width="1920" height="1280"
-      class="absolute inset-0 h-full w-full object-cover object-center opacity-30 mix-blend-luminosity scale-[1.45] translate-x-[16%] origin-center">
+    <img src="../assets/hero-sailboat-DMdKS7mQ.jpg" alt="" width="1920" height="1080"
+      class="prompts-hero-image absolute inset-0 h-full object-cover opacity-30 mix-blend-luminosity">
     <div class="absolute inset-0 bg-gradient-to-r from-navy-deep/78 via-navy-deep/25 to-transparent" aria-hidden="true"></div>
     <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-navy-deep/88" aria-hidden="true"></div>
     <header class="relative z-10">
