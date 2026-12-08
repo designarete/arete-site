@@ -45,14 +45,14 @@ Also ask for the list of team members (name + one-letter initial) and who repres
 ## Step 4 · Apply the brand's design system
 The matrix **must follow the design system of the brand I am working with**. Before delivering:
 - Ask for (or use, if you already have it) the **brand guidelines**: primary colors, accent color, typeface and logo.
-- Change **only** the `TOKENS DA MARCA` block at the top of the file (`--brand`, `--accent`, `--font`, phases `--f1`…`--f4`, background and text colors).
+- Change **only** the `DESIGN SYSTEM DA EMPRESA` block at the top of the file (`--brand`, `--accent`, `--font`, phases `--f1`…`--f4`, background and text colors). Give each role column a distinct color and keep the labels legible against the header and cell backgrounds.
 - The typeface must be **sans-serif**. If the brand typeface is not sans-serif, use the sans-serif the brand specifies, or Inter.
 - Keep font weights consistent: 400 body · 500 names · 600 labels · 700 titles and numbers.
 - Ensure high contrast: dark text on a light background, and no light-gray text for important information. It will be shown on a TV, so everything must be readable from a distance.
 - Do not change the layout, the column order or the indicator logic.
 
 ## Step 5 · Fill in and deliver
-- Fill in only the `DADOS DA EMPRESA` block (`CFG`): company name, title, date, footer, people, phases and deliverables.
+- Fill in only the `DADOS DA EMPRESA` block (`CFG`): company name, title, date, footer, people, phases and deliverables. Set `CFG.logo` to the official logo URL, relative path or data URI.
 - Indicators, charts and attention points are calculated automatically, so do not edit them by hand.
 - Deliver the final HTML file and a list of everything still marked "a definir".
 

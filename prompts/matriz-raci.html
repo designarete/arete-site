@@ -6,102 +6,146 @@
 <title>Aretê Control · Modelagem de Negócio</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* ================================================================
-   TOKENS DA MARCA — troque apenas este bloco para cada empresa.
-   Fonte sempre sans-serif. Pesos: 400 texto · 500 nomes · 600 rótulos · 700 títulos/números.
-   ================================================================ */
-:root{
-  --font:"Inter",system-ui,sans-serif;
-  --brand:#0b1b3a;          /* cor principal da marca (cabeçalho das linhas) */
-  --brand-ink:#ffffff;      /* texto sobre a cor principal */
-  --accent:#c2a46e;         /* cor de apoio da marca */
-  --bg:#f5f4f1; --surface:#ffffff; --ink:#111827; --muted:#4b5563; --line:#e5e7eb; --soft:#f1f1ee;
-  /* papéis */
-  --r:#1d5fa0; --e:#5b4a9a; --a:#2f7a3a; --c:#b8432c; --i:#a86d00; --p:#0b1b3a;
-  /* status */
-  --s-a:#c0392b; --s-p:#a86d00; --s-e:#1d5fa0; --s-c:#2f7a3a;
-  /* fases (até 4) */
-  --f1:#0b1b3a; --f2:#7a8db5; --f3:#c2a46e; --f4:#5d6b78;
+/* DESIGN SYSTEM DA EMPRESA
+   Atualize os tokens abaixo e configure a logo em CFG.logo.
+   As cores de papéis e status são semânticas e podem ser ajustadas pelo DS. */
+:root {
+  --font: "Inter", system-ui, sans-serif;
+  --brand: #0b1b3a;
+  --brand-ink: #ffffff;
+  --accent: #c2a46e;
+  --bg: #f7f7f5;
+  --surface: #ffffff;
+  --ink: #182236;
+  --muted: #526075;
+  --line: #e1e4e9;
+  --soft: #f0f2f5;
+  --r: #245787; --e: #61508a; --a: #286440; --c: #963f35; --i: #815710; --p: #196260; --status-column: #4d526a;
+  --s-a: #a63529; --s-p: #815710; --s-e: #245787; --s-c: #286440;
+  --f1: var(--brand); --f2: #697d9f; --f3: var(--accent); --f4: #5d6b78;
 }
-*{box-sizing:border-box;margin:0}
-html,body{height:100%;overflow:hidden;background:var(--bg)}
-body{font:400 16px/1.4 var(--font);color:var(--ink)}
-#stage{position:absolute;width:1920px;height:1080px;transform-origin:0 0;padding:40px 48px 32px;display:grid;grid-template-columns:1fr 400px;grid-template-rows:auto 1fr auto;gap:24px 32px}
-
-/* Cabeçalho */
-.hd{grid-column:1/3;display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--line);padding-bottom:16px}
-.hd small{display:block;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.hd h1{font-size:36px;font-weight:700;letter-spacing:-.01em;margin-top:4px}
-.hd p{font-size:16px;font-weight:500;color:var(--muted)}
-
-/* Matriz */
-.wrap{align-self:start}
-.mx{width:100%;border-collapse:separate;border-spacing:6px 0;table-layout:fixed;margin:0 -6px;width:calc(100% + 12px)}
-.mx th{text-align:left;padding:14px 10px 12px;font-size:13px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:#fff;background:var(--k);border-radius:10px 10px 0 0}
-.mx th span{display:block;font-size:12px;font-weight:500;letter-spacing:0;text-transform:none;color:rgba(255,255,255,.9);margin-top:2px}
-.mx th.en{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-bottom:0}
-.mx th.en span{color:var(--muted)}
-.mx td{padding:0 10px;height:35px;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:color-mix(in srgb,var(--k,var(--ink)) 9%,var(--surface));border-bottom:1px solid color-mix(in srgb,var(--k,var(--ink)) 14%,transparent)}
-.mx td.dv{font-weight:500;color:var(--ink);white-space:normal;line-height:1.2;background:var(--surface);border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom-color:var(--line)}
-.mx tr.ph td{height:34px;background:transparent;border:0;padding:12px 4px 6px;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink)}
-.mx tr.ph td i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:10px;vertical-align:0}
-.mx tr.ph td em{font-style:normal;font-weight:500;text-transform:none;letter-spacing:0;color:var(--muted);margin-left:12px}
-.mx tr.ph:first-child td{padding-top:8px}
-.mx tbody tr:last-child td{border-bottom:0;border-radius:0 0 10px 10px}
-.mx tbody tr:last-child td.dv{border-bottom:1px solid var(--line)}
-.mx tr.ph td{background:var(--bg)}
-.mx tbody tr:not(.ph) td{box-shadow:inset 0 0 0 0 transparent}
-.k-r{--k:var(--r)}.k-e{--k:var(--e)}.k-a{--k:var(--a)}.k-c{--k:var(--c)}.k-i{--k:var(--i)}.k-p{--k:var(--p)}.k-s{--k:var(--muted)}
-.pn{display:inline-block;margin-right:3px;padding:2px 7px;border-radius:6px;font-size:13px;font-weight:600;color:var(--k);background:var(--surface);box-shadow:0 0 0 1px color-mix(in srgb,var(--k) 22%,transparent)}
-.pn.cl{background:transparent;box-shadow:inset 0 0 0 1.5px var(--k)}
-td.k-p .pn{font-size:12px;padding:2px 5px}
-.tbd{font-size:13px;color:#9ca3af}
-.st{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--s)}
-.st i{width:8px;height:8px;border-radius:50%;background:var(--s)}
-.s-a{--s:var(--s-a)}.s-p{--s:var(--s-p)}.s-e{--s:var(--s-e)}.s-c{--s:var(--s-c)}
-
-/* Painel lateral */
-.side{display:flex;flex-direction:column;gap:16px}
-.kp{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
-.kp .card b{display:block;font-size:34px;font-weight:700;line-height:1}
-.kp .card span{display:block;font-size:14px;font-weight:500;color:var(--muted);margin-top:6px}
-.card h2{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
-.row{display:grid;grid-template-columns:110px 1fr 32px;gap:10px;align-items:center;margin:8px 0;font-size:15px;font-weight:500}
-.row .tr{height:10px;background:var(--soft);border-radius:5px;overflow:hidden;display:flex}
-.row .tr span{height:100%}
-.row b{text-align:right;font-weight:700;font-size:17px}
-.lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin-top:10px}
-.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
-.alert{border-left:4px solid var(--s-p)}
-.alert ul{padding-left:18px}.alert li{font-size:15px;font-weight:600;margin-top:6px}
-.alert p{font-size:14px;color:var(--muted);margin-top:10px}
-
-/* Rodapé */
-.ft{grid-column:1/3;display:flex;justify-content:space-between;font-size:14px;color:var(--muted)}
-.ft .lgd{display:flex;gap:20px}
-.ft .lgd i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--k);margin-right:6px}
-.ft b{font-weight:600;color:var(--ink)}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.45 var(--font); }
+h1, h2, p { margin: 0; }
+#stage { max-width: 1528px; margin: auto; padding: 28px clamp(16px, 3vw, 40px) 28px; }
+.hd { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; border-bottom: 1px solid var(--line); padding: 4px 0 22px; }
+.eyebrow { display: flex; align-items: center; gap: 9px; color: var(--brand); font-size: 10px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+.eyebrow i { display: grid; place-items: center; width: 29px; height: 29px; border-radius: 8px; background: var(--brand); color: var(--brand-ink); font: normal 19px/1 var(--font); }
+.hd h1 { margin: 10px 0 4px; color: var(--brand); font-size: clamp(23px, 3vw, 36px); line-height: 1.14; letter-spacing: -.035em; }
+.hd p { color: var(--muted); font-size: 12px; }
+.brand { display: flex; justify-content: flex-end; align-items: center; min-height: 48px; color: var(--brand); }
+.brand img { display: block; max-width: min(180px, 24vw); max-height: 54px; object-fit: contain; }
+.brand-name { border-top: 2px solid var(--accent); padding-top: 4px; font: 700 clamp(18px, 3vw, 30px)/1.15 var(--font); text-align: right; }
+.kp { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 18px 0 22px; }
+.card, .panel { border: 1px solid var(--line); border-radius: 13px; background: var(--surface); box-shadow: 0 10px 28px -24px var(--brand); }
+.kp .card { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; padding: 13px 15px; min-height: 62px; }
+.kp .card b { min-width: 42px; text-align: center; padding: 5px 8px; border-radius: 8px; background: var(--soft); font-size: 22px; line-height: 1.2; }
+.kp .card span { color: var(--muted); font-weight: 600; font-size: 12px; }
+.panel { overflow: hidden; }
+.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 17px; border-bottom: 1px solid var(--line); }
+h2 { color: var(--brand); font-size: 15px; letter-spacing: -.015em; }
+.key { font-size: 11px; color: var(--muted); white-space: nowrap; }
+.key i { display: inline-block; width: 12px; height: 9px; border: 1px solid var(--muted); border-radius: 4px; margin-right: 4px; }
+.wrap { overflow: auto; }
+.wrap:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+.mx { border-spacing: 0; width: 100%; min-width: 1130px; table-layout: fixed; font-size: 12px; }
+.mx th, .mx td { overflow-wrap: anywhere; }
+.mx th { text-align: left; padding: 13px 10px; background: var(--brand); color: var(--brand-ink); font-weight: 700; line-height: 1.25; vertical-align: top; }
+.mx thead th + th { border-inline-start: 1px solid color-mix(in srgb, var(--brand-ink) 20%, var(--brand)); }
+.mx thead small { display: block; margin-top: 4px; font-size: 10px; font-weight: 400; }
+.mx td, .mx .dv { padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.mx td + td { border-inline-start: 1px solid var(--line); }
+.mx .en, .mx .dv { position: sticky; left: 0; z-index: 1; border-inline-end: 1px solid var(--line); }
+.mx .dv { background: var(--surface); color: var(--ink); font-weight: 650; vertical-align: middle; }
+/* A cor do papel percorre a coluna e acompanha o fundo no hover. */
+.mx thead th[class^="k-"] { background: var(--k); color: #fff; }
+.mx td[class^="k-"] {
+  background: color-mix(in srgb, var(--k) 7%, var(--surface));
+}
+.mx tr:hover td[class^="k-"] {
+  background: color-mix(in srgb, var(--k) 13%, var(--surface));
+}
+.mx tr:hover .dv { background: var(--soft); }
+.mx tbody:last-child tr:last-child > * { border-bottom: 0; }
+.mx .ph th { background: var(--soft); color: var(--brand); padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.ph strong { display: inline-block; border-inline-start: 4px solid var(--phase); padding-inline-start: 8px; }
+.ph small { margin-left: 9px; color: var(--muted); font-weight: 500; }
+.k-r { --k: var(--r); } .k-e { --k: var(--e); } .k-a { --k: var(--a); }
+.k-c { --k: var(--c); } .k-i { --k: var(--i); } .k-p { --k: var(--p); } .k-s { --k: var(--status-column); }
+.tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.pn, .st { display: inline-flex; align-items: center; gap: 5px; border-radius: 6px; padding: 2px 6px; font-size: 11px; font-weight: 600; }
+.pn { color: var(--k); background: color-mix(in srgb, var(--k) 8%, var(--surface)); border: 1px solid transparent; }
+.pn.cl { border-color: var(--k); background: var(--surface); }
+.tbd { color: var(--muted); font-size: 11px; }
+.st { color: var(--s); background: color-mix(in srgb, var(--s) 9%, var(--surface)); }
+.st i { width: 6px; height: 6px; flex: none; border-radius: 50%; background: var(--s); }
+.s-a { --s: var(--s-a); } .s-p { --s: var(--s-p); } .s-e { --s: var(--s-e); } .s-c { --s: var(--s-c); }
+.side { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 14px; margin-top: 16px; }
+.side .card { padding: 14px 16px; min-width: 0; }
+.side h2 { margin-bottom: 10px; }
+.row { display: grid; grid-template-columns: minmax(85px, auto) 1fr 28px; align-items: center; gap: 8px; margin: 7px 0; font-size: 12px; }
+.row b { text-align: right; }
+.tr { display: flex; height: 7px; overflow: hidden; border-radius: 8px; background: var(--soft); }
+.lg { display: flex; flex-wrap: wrap; gap: 5px 10px; margin-top: 12px; font-size: 10px; color: var(--muted); }
+.lg i { display: inline-block; width: 8px; height: 8px; margin-right: 4px; border-radius: 2px; }
+.alert { border-inline-start: 3px solid var(--accent); }
+.alert ul { padding-left: 16px; margin: 0; font-size: 12px; font-weight: 600; }
+.alert li + li { margin-top: 5px; }
+.alert p, .ft { font-size: 11px; color: var(--muted); }
+.alert p { margin-top: 9px; }
+.ft { text-align: right; border-top: 1px solid var(--line); margin-top: 18px; padding-top: 10px; }
+@media (max-width: 840px) {
+  .side { grid-template-columns: 1fr 1fr; }
+  .alert { grid-column: 1 / -1; }
+}
+@media (max-width: 530px) {
+  #stage { padding-top: 16px; }
+  .kp { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .kp .card { padding: 9px; }
+  .side { grid-template-columns: 1fr; }
+}
+@page { size: A4 landscape; margin: 9mm; }
+@media print {
+  body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  #stage { padding: 0; }
+  .wrap, .panel { overflow: visible; }
+  .mx { min-width: 0; font-size: 9px; }
+  .mx td, .mx .dv, .mx th { padding: 4px; }
+  .mx .en, .mx .dv { position: static; }
+  .mx tr, .side .card { break-inside: avoid; }
+  .mx .ph { break-after: avoid; }
+  .mx thead small, .pn, .st, .tbd { font-size: 8px; }
+  .side { grid-template-columns: 1fr 1.15fr 1fr; }
+}
 </style>
 </head>
 <body>
-<div id="stage">
+<main id="stage">
   <header class="hd">
-    <div><small id="eyebrow"></small><h1 id="title"></h1></div>
-    <p id="date"></p>
+    <div>
+      <div class="eyebrow"><i aria-hidden="true">▦</i><span>Matriz de responsabilidades</span></div>
+      <h1 id="title"></h1>
+      <p id="date"></p>
+    </div>
+    <div class="brand" id="brand"></div>
   </header>
-  <div class="wrap"><table class="mx" id="mx"></table></div>
-  <aside class="side">
-    <div class="kp" id="kp"></div>
-    <div class="card"><h2>Status das entregas</h2><div id="sts"></div></div>
-    <div class="card"><h2>Responsável por fase</h2><div id="bars"></div><div class="lg" id="flg"></div></div>
-    <div class="card alert" id="pend"></div>
+  <section class="kp" id="kp" aria-label="Indicadores das entregas"></section>
+  <section class="panel" aria-labelledby="matrix-title">
+    <div class="panel-head">
+      <h2 id="matrix-title">Entregas por fase</h2>
+      <span class="key"><i aria-hidden="true"></i>Contorno indica cliente</span>
+    </div>
+    <div class="wrap" tabindex="0" role="region" aria-labelledby="matrix-title">
+      <table class="mx" id="mx" aria-labelledby="matrix-title"></table>
+    </div>
+  </section>
+  <aside class="side" aria-label="Acompanhamento das entregas">
+    <section class="card"><h2>Status das entregas</h2><div id="sts"></div></section>
+    <section class="card"><h2>Responsáveis por fase</h2><div id="bars"></div><div class="lg" id="flg"></div></section>
+    <section class="card alert" id="pend"></section>
   </aside>
-  <footer class="ft">
-    <span class="lgd" id="legend"></span>
-    <span id="foot"></span>
-  </footer>
-</div>
+  <footer class="ft" id="foot"></footer>
+</main>
 
 <script>
 /* ================================================================
@@ -112,7 +156,9 @@ td.k-p .pn{font-size:12px;padding:2px 5px}
    st: a = em atraso · p = pendente · e = em execução · c = concluído
    ================================================================ */
 const CFG={
-  empresa:'Aretê', titulo:'Aretê Control · Modelagem de Negócio', data:'dez/2026',
+  empresa:'Aretê',
+  logo:'', // URL, caminho relativo ou data URI da logo oficial; vazio exibe o nome.
+  titulo:'Aretê Control · Modelagem de Negócio', data:'dez/2026',
   rodape:'Matriz validada pela direção · dez/2026',
   pessoas:[['M','Maycol'],['R','Ricardo'],['S','Isabela'],['B','Bruna'],['C','Cliente',true]],
   fases:[['01','Terreno'],['02','Estruturação'],['03','Lançamento']],
@@ -142,46 +188,75 @@ const CFG={
 const D=CFG.entregas, NM={}, CL={};
 CFG.pessoas.forEach(([k,n,c])=>{NM[k]=n;if(c)CL[k]=1;});
 const ST={a:'Em atraso',p:'Pendente',e:'Em execução',c:'Concluído'}, SO=['a','p','e','c'];
-const FC=['var(--f1)','var(--f2)','var(--f3)','var(--f4)'];
+const phaseColor = i => `var(--f${i + 1}, var(--brand))`;
 const RL=[['r','Responsável','responde pela entrega'],['e','Executor','faz na prática'],['a','Aprovador','dá o aval final'],['c','Consultado','opina antes'],['i','Informado','é avisado'],['p','Apresentado a','recebe no cliente'],['s','Status','situação atual']];
 const $=id=>document.getElementById(id);
-$('eyebrow').textContent=CFG.empresa+' · Matriz de responsabilidades';
+const brand = $('brand');
+const brandName = document.createElement('span');
+brandName.className = 'brand-name';
+brandName.textContent = CFG.empresa;
+brand.append(brandName);
+if (CFG.logo) {
+  const logo = new Image();
+  logo.alt = CFG.empresa;
+  logo.onload = () => brand.replaceChildren(logo);
+  logo.src = CFG.logo;
+}
 $('title').textContent=CFG.titulo; $('date').textContent=CFG.data; $('foot').textContent=CFG.rodape;
 document.title=CFG.titulo;
 
-const who=s=>s?[...s].map(k=>`<span class="pn${CL[k]?' cl':''}">${NM[k]||k}</span>`).join(''):'<span class="tbd">a definir</span>';
-const cell=(x,k)=>k==='s'?`<span class="st s-${x.st}"><i></i>${ST[x.st]}</span>`
- :k==='p'?x.p.split('|').map(t=>`<span class="pn">${t}</span>`).join(''):who(x[k]);
+const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+})[char]);
+const pending = '<span class="tbd">A definir</span>';
+const tag = (name, client = false) =>
+  `<span class="pn${client ? ' cl' : ''}">${escapeHTML(name)}</span>`;
+const cell = (entry, role) => {
+  if (role === 's') {
+    return ST[entry.st] ? `<span class="st s-${entry.st}"><i aria-hidden="true"></i>${ST[entry.st]}</span>` : pending;
+  }
+  if (!entry[role]) return pending;
+  const tags = role === 'p'
+    ? entry.p.split('|').map(name => tag(name))
+    : [...entry[role]].map(key => tag(NM[key] || key, CL[key]));
+  return `<div class="tags">${tags.join('')}</div>`;
+};
 
-let h='<colgroup><col style="width:214px"><col style="width:216px"><col style="width:100px"><col style="width:216px"><col style="width:116px"><col style="width:108px"><col><col style="width:116px"></colgroup>';
-h+='<thead><tr><th class="en">Entrega<span>por fase</span></th>'+RL.map(([k,n,q])=>`<th class="k-${k}">${n}<span>${q}</span></th>`).join('')+'</tr></thead><tbody>';
-let lp=-1;
-D.forEach(d=>{
-  if(d[0]!==lp){lp=d[0];const f=CFG.fases[lp],n=D.filter(x=>x[0]===lp).length;
-    h+=`<tr class="ph"><td colspan="8"><i style="background:${FC[lp]}"></i>Fase ${f[0]} · ${f[1]}<em>${n} entregas</em></td></tr>`;}
-  h+=`<tr><td class="dv">${d[1]}</td>`+RL.map(([k])=>`<td class="k-${k}">${cell(d[2],k)}</td>`).join('')+'</tr>';
-});
-$('mx').innerHTML=h+'</tbody>';
+const widths = [19, 13, 9, 13, 9, 9, 17, 11];
+const columns = widths.map(width => `<col style="width:${width}%">`).join('');
+const headings = RL.map(([key, name, description]) =>
+  `<th scope="col" class="k-${key}">${name}<small>${description}</small></th>`).join('');
+const groups = CFG.fases.map(([number, phase], index) => {
+  const entries = D.filter(([phaseIndex]) => phaseIndex === index);
+  if (!entries.length) return '';
+  const rows = entries.map(([, name, roles]) =>
+    `<tr><th scope="row" class="dv">${escapeHTML(name)}</th>${
+      RL.map(([key]) => `<td class="k-${key}">${cell(roles, key)}</td>`).join('')
+    }</tr>`).join('');
+  return `<tbody><tr class="ph" style="--phase:${phaseColor(index)}">
+    <th colspan="8" scope="rowgroup"><strong>Fase ${escapeHTML(number)} · ${escapeHTML(phase)}</strong>
+    <small>${entries.length} ${entries.length === 1 ? 'entrega' : 'entregas'}</small></th>
+  </tr>${rows}</tbody>`;
+}).join('');
+$('mx').innerHTML = `<colgroup>${columns}</colgroup><thead><tr>
+  <th scope="col" class="en">Entrega</th>${headings}</tr></thead>${groups ||
+    '<tbody><tr><td colspan="8">Nenhuma entrega cadastrada.</td></tr></tbody>'}`;
 
 const sc={};SO.forEach(s=>sc[s]=D.filter(d=>d[2].st===s).length);
 $('kp').innerHTML=[[D.length,'entregas',''],[D.filter(d=>!d[2].r).length,'sem responsável','var(--s-a)'],[sc.c,'concluídas','var(--s-c)'],[sc.a,'em atraso','var(--s-a)']]
  .map(([v,l,c])=>`<div class="card"><b style="color:${v&&c?c:'var(--ink)'}">${v}</b><span>${l}</span></div>`).join('');
-$('sts').innerHTML=SO.map(s=>`<div class="row s-${s}"><span>${ST[s]}</span><div class="tr"><span style="width:${sc[s]/D.length*100}%;background:var(--s)"></span></div><b>${sc[s]}</b></div>`).join('');
+$('sts').innerHTML=SO.map(s=>`<div class="row s-${s}"><span>${ST[s]}</span><div class="tr"><span style="width:${sc[s]/(D.length || 1)*100}%;background:var(--s)"></span></div><b>${sc[s]}</b></div>`).join('');
 
 const PR=CFG.pessoas.filter(p=>!p[2]);
-const C=PR.map(([k,n])=>{const pj=CFG.fases.map((_,i)=>D.filter(d=>d[0]===i&&d[2].r.includes(k)).length);return[n,pj,pj.reduce((a,b)=>a+b,0)];});
+const C=PR.map(([k,n])=>{const pj=CFG.fases.map((_,i)=>D.filter(d=>d[0]===i&&(d[2].r || '').includes(k)).length);return[n,pj,pj.reduce((a,b)=>a+b,0)];});
 const mx=Math.max(...C.map(c=>c[2]),1);
-$('bars').innerHTML=C.map(([n,pj,t])=>`<div class="row"><span>${n}</span><div class="tr">${pj.map((v,i)=>v?`<span style="width:${v/mx*100}%;background:${FC[i]}"></span>`:'').join('')}</div><b>${t}</b></div>`).join('');
-$('flg').innerHTML=CFG.fases.map((f,i)=>`<span><i style="background:${FC[i]}"></i>${f[1]}</span>`).join('');
+$('bars').innerHTML=C.map(([n,pj,t])=>`<div class="row"><span>${escapeHTML(n)}</span><div class="tr">${pj.map((v,i)=>v?`<span style="width:${v/mx*100}%;background:${phaseColor(i)}"></span>`:'').join('')}</div><b>${t}</b></div>`).join('');
+$('flg').innerHTML=CFG.fases.map((f,i)=>`<span><i style="background:${phaseColor(i)}"></i>${escapeHTML(f[1])}</span>`).join('');
 
-const semEx=D.filter(d=>!d[2].e).length, multi=D.filter(d=>d[2].a.length>1).length;
+const semEx=D.filter(d=>!d[2].e).length, multi=D.filter(d=>(d[2].a || '').length>1).length;
 $('pend').innerHTML=`<h2>Pontos de atenção</h2><ul>${semEx?`<li>${semEx} de ${D.length} entregas sem executor</li>`:''}${multi?`<li>${multi} de ${D.length} com aprovação compartilhada</li>`:''}</ul><p>Definir quem executa cada entrega e quem dá a palavra final em caso de divergência.</p>`;
 
-$('legend').innerHTML=RL.slice(0,6).map(([k,n,q])=>`<span class="k-${k}"><i></i><b>${n}</b> ${q}</span>`).join('')+'<span><i style="background:none;box-shadow:inset 0 0 0 1.5px var(--muted)"></i>contorno = cliente</span>';
-
-const st=$('stage');
-const fit=()=>{const s=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`scale(${s})`;st.style.left=(innerWidth-1920*s)/2+'px';st.style.top=(innerHeight-1080*s)/2+'px';};
-addEventListener('resize',fit);fit();
+$('pend').hidden = !semEx && !multi;
 }
 </script>
 </body>
