@@ -42,15 +42,14 @@ h1, h2, p { margin: 0; }
 .kp .card b { min-width: 42px; text-align: center; padding: 5px 8px; border-radius: 8px; background: var(--soft); font-size: 22px; line-height: 1.2; }
 .kp .card span { color: var(--muted); font-weight: 600; font-size: 12px; }
 .panel { overflow: hidden; }
-.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 17px; border-bottom: 1px solid var(--line); }
+.panel-head { padding: 14px 17px; border-bottom: 1px solid var(--line); }
 h2 { color: var(--brand); font-size: 15px; letter-spacing: -.015em; }
-.key { font-size: 11px; color: var(--muted); white-space: nowrap; }
-.key i { display: inline-block; width: 12px; height: 9px; border: 1px solid var(--muted); border-radius: 4px; margin-right: 4px; }
 .wrap { overflow: auto; }
 .wrap:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
 .mx { border-spacing: 0; width: 100%; min-width: 1130px; table-layout: fixed; font-size: 12px; }
 .mx th, .mx td { overflow-wrap: anywhere; }
 .mx th { text-align: left; padding: 13px 10px; background: var(--brand); color: var(--brand-ink); font-weight: 700; line-height: 1.25; vertical-align: top; }
+.mx thead th { border-radius: 8px 8px 0 0; }
 .mx thead th + th { border-inline-start: 1px solid color-mix(in srgb, var(--brand-ink) 20%, var(--brand)); }
 .mx thead small { display: block; margin-top: 4px; font-size: 10px; font-weight: 400; }
 .mx td, .mx .dv { padding: 8px 10px; border-bottom: 1px solid var(--line); }
@@ -74,8 +73,7 @@ h2 { color: var(--brand); font-size: 15px; letter-spacing: -.015em; }
 .k-c { --k: var(--c); } .k-i { --k: var(--i); } .k-p { --k: var(--p); } .k-s { --k: var(--status-column); }
 .tags { display: flex; flex-wrap: wrap; gap: 4px; }
 .pn, .st { display: inline-flex; align-items: center; gap: 5px; border-radius: 6px; padding: 2px 6px; font-size: 11px; font-weight: 600; }
-.pn { color: var(--k); background: color-mix(in srgb, var(--k) 8%, var(--surface)); border: 1px solid transparent; }
-.pn.cl { border-color: var(--k); background: var(--surface); }
+.pn { color: var(--k); background: var(--surface); border: 1px solid var(--k); }
 .tbd { color: var(--muted); font-size: 11px; }
 .st { color: var(--s); background: color-mix(in srgb, var(--s) 9%, var(--surface)); }
 .st i { width: 6px; height: 6px; flex: none; border-radius: 50%; background: var(--s); }
@@ -94,6 +92,23 @@ h2 { color: var(--brand); font-size: 15px; letter-spacing: -.015em; }
 .alert p, .ft { font-size: 11px; color: var(--muted); }
 .alert p { margin-top: 9px; }
 .ft { text-align: right; border-top: 1px solid var(--line); margin-top: 18px; padding-top: 10px; }
+@media screen and (min-width: 1440px) {
+  #stage {
+    max-width: 1660px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    grid-template-rows: auto auto 1fr auto;
+    gap: 16px;
+    align-items: start;
+  }
+  .hd, .ft { grid-column: 1 / -1; }
+  .panel { grid-area: 2 / 1 / 4 / 2; min-width: 0; }
+  .kp { grid-area: 2 / 2; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; }
+  .kp .card { padding: 10px; gap: 6px; }
+  .side { grid-area: 3 / 2; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 0; }
+  .mx { min-width: 1000px; }
+  .ft { margin-top: 0; }
+}
 @media (max-width: 840px) {
   .side { grid-template-columns: 1fr 1fr; }
   .alert { grid-column: 1 / -1; }
@@ -133,7 +148,6 @@ h2 { color: var(--brand); font-size: 15px; letter-spacing: -.015em; }
   <section class="panel" aria-labelledby="matrix-title">
     <div class="panel-head">
       <h2 id="matrix-title">Entregas por fase</h2>
-      <span class="key"><i aria-hidden="true"></i>Contorno indica cliente</span>
     </div>
     <div class="wrap" tabindex="0" role="region" aria-labelledby="matrix-title">
       <table class="mx" id="mx" aria-labelledby="matrix-title"></table>
@@ -185,8 +199,8 @@ const CFG={
 
 /* ---------- Renderização (não precisa mudar) ---------- */
 {
-const D=CFG.entregas, NM={}, CL={};
-CFG.pessoas.forEach(([k,n,c])=>{NM[k]=n;if(c)CL[k]=1;});
+const D=CFG.entregas, NM={};
+CFG.pessoas.forEach(([k,n])=>{NM[k]=n;});
 const ST={a:'Em atraso',p:'Pendente',e:'Em execução',c:'Concluído'}, SO=['a','p','e','c'];
 const phaseColor = i => `var(--f${i + 1}, var(--brand))`;
 const RL=[['r','Responsável','responde pela entrega'],['e','Executor','faz na prática'],['a','Aprovador','dá o aval final'],['c','Consultado','opina antes'],['i','Informado','é avisado'],['p','Apresentado a','recebe no cliente'],['s','Status','situação atual']];
@@ -209,8 +223,8 @@ const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 })[char]);
 const pending = '<span class="tbd">A definir</span>';
-const tag = (name, client = false) =>
-  `<span class="pn${client ? ' cl' : ''}">${escapeHTML(name)}</span>`;
+const tag = name =>
+  `<span class="pn">${escapeHTML(name)}</span>`;
 const cell = (entry, role) => {
   if (role === 's') {
     return ST[entry.st] ? `<span class="st s-${entry.st}"><i aria-hidden="true"></i>${ST[entry.st]}</span>` : pending;
@@ -218,7 +232,7 @@ const cell = (entry, role) => {
   if (!entry[role]) return pending;
   const tags = role === 'p'
     ? entry.p.split('|').map(name => tag(name))
-    : [...entry[role]].map(key => tag(NM[key] || key, CL[key]));
+    : [...entry[role]].map(key => tag(NM[key] || key));
   return `<div class="tags">${tags.join('')}</div>`;
 };
 
