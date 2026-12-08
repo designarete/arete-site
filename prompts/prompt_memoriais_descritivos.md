@@ -17,4 +17,6 @@ Elabore um memorial descritivo em português do Brasil usando o fluxograma valid
 
 Use verbos de ação, parágrafos curtos e tabelas quando ajudarem a consultar etapas ou responsabilidades. Adote a identidade visual e a hierarquia do modelo fornecido. Mantenha avisos de uso interno e rodapés quando previstos no modelo.
 
+Use corpo de texto compacto e mantenha espaço entre as seções. Se uma ficha ultrapassar o espaço disponível, continue em outra página e repita o código da atividade, a etapa e a raia. Preserve as margens e confira a página renderizada para detectar cortes ou sobreposições.
+
 Compare a descrição com o fluxograma antes de finalizar. Confira se cada etapa, desvio e retorno está representado. Preserve as regras e os termos da fonte. Se houver divergência entre materiais, indique quais trechos precisam de validação antes de fechar a versão.

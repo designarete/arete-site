@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fluxograma de raias · Modelo base</title>
+<style>
+  :root{
+    /* Tokens da marca e cores semânticas */
+    --navy:#253349; --blue:#526b8b; --teal:#4a7c72; --sage:#d4e1e9; --cream:#ffffff;
+    --ink:#0C2340; --muted:#5C6B7F; --line:#D6E2D5; --surface:#FFFFFF; --red:#C8324B;
+    --radius:12px; --shadow:0 1px 2px rgba(12,35,64,.06), 0 8px 24px rgba(12,35,64,.08);
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{margin:0;background:#f4f6f9;color:var(--ink);
+    font-family:'Barlow','Segoe UI',system-ui,-apple-system,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;}
+
+  .app{display:flex;flex-direction:column;min-height:100%;gap:12px;padding:12px;}
+
+  /* ---------- Header ---------- */
+  header.top{background:var(--navy);color:var(--cream);border-radius:var(--radius);
+    padding:14px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;}
+  header.top h1{margin:0;font-size:16px;font-weight:700;letter-spacing:.2px;}
+  header.top p{margin:2px 0 0;font-size:12px;color:var(--sage);}
+  .top-actions{display:flex;gap:8px;flex-shrink:0;}
+
+  /* ---------- Buttons ---------- */
+  .btn{appearance:none;border:1px solid rgba(12,35,64,.15);background:var(--surface);color:var(--ink);
+    font:inherit;font-size:12px;font-weight:600;padding:7px 11px;border-radius:9px;cursor:pointer;
+    display:inline-flex;align-items:center;gap:6px;line-height:1;transition:.15s ease;white-space:nowrap;}
+  .btn:hover{background:#F2F6FA;border-color:var(--blue);}
+  .btn:active{transform:translateY(1px);}
+  .btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px;}
+  .btn.ghost{background:transparent;color:var(--cream);border-color:rgba(247,245,230,.3);}
+  .btn.ghost:hover{background:rgba(247,245,230,.12);border-color:var(--sage);}
+  .btn[aria-pressed="true"]{background:var(--navy);color:var(--cream);border-color:var(--navy);}
+
+  /* ---------- Toolbar ---------- */
+  .toolbar{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:10px 12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;box-shadow:var(--shadow);}
+  .group{display:flex;gap:6px;align-items:center;flex-wrap:wrap;min-width:0;}
+  .group + .group{border-left:1px solid var(--line);padding-left:10px;}
+  .label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);}
+  .search{position:relative;display:flex;align-items:center;min-width:180px;flex:1 1 200px;}
+  .search input{width:100%;font:inherit;font-size:13px;padding:7px 30px 7px 30px;border-radius:9px;
+    border:1px solid var(--line);background:#FBFAF3;color:var(--ink);}
+  .search input:focus{outline:none;border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(0,119,200,.12);}
+  .search svg{position:absolute;left:9px;width:14px;height:14px;stroke:var(--muted);fill:none;stroke-width:2;}
+  .search .clear{position:absolute;right:4px;border:0;background:transparent;cursor:pointer;color:var(--muted);
+    font-size:15px;line-height:1;padding:4px 6px;border-radius:6px;}
+  .search .clear:hover{background:#EEF2F6;color:var(--ink);}
+  .hits{font-size:11px;color:var(--muted);min-width:44px;}
+  .zoomval{font-size:12px;font-weight:700;min-width:46px;text-align:center;color:var(--muted);
+    font-variant-numeric:tabular-nums;}
+
+  /* ---------- Stage ---------- */
+  .stage{position:relative;user-select:none;-webkit-user-select:none;background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;
+    height:min(72vh,700px);min-height:340px;touch-action:none;cursor:grab;}
+  .stage.grabbing{cursor:grabbing;}
+  .stage.grabbing .hint{opacity:0;}
+  .stage svg{display:block;width:100%;height:100%;-webkit-tap-highlight-color:transparent;}
+  .stage text{user-select:none;}
+  .edge{stroke-linecap:square;stroke-linejoin:miter;shape-rendering:geometricPrecision;}
+  .node-text{font-weight:600;}
+  .terminal-text{font-weight:700;}
+  #viewport{will-change:transform;}
+
+  .hint{position:absolute;left:50%;top:12px;transform:translateX(-50%);
+    background:rgba(12,35,64,.88);color:var(--cream);font-size:11.5px;font-weight:600;
+    padding:7px 12px;border-radius:999px;pointer-events:none;transition:opacity .4s ease;
+    display:flex;gap:8px;align-items:center;box-shadow:var(--shadow);}
+  .hint.hidden{opacity:0;}
+
+  .zoom-fab{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:6px;}
+  .zoom-fab .btn{width:34px;height:34px;padding:0;justify-content:center;font-size:16px;
+    box-shadow:var(--shadow);}
+
+  /* Minimap */
+  .minimap{position:absolute;left:10px;bottom:10px;width:min(240px,42vw);height:54px;
+    background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:8px;
+    box-shadow:var(--shadow);overflow:hidden;cursor:pointer;}
+  .minimap canvas{display:block;width:100%;height:100%;}
+  .minimap .win{position:absolute;border:2px solid var(--blue);background:rgba(0,119,200,.12);
+    border-radius:3px;pointer-events:none;top:0;left:0;}
+
+  /* Lane label chips pinned to the left edge */
+  .lane-tag{display:none;}
+  .lane-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+  .lane-labels span{position:absolute;left:12px;transform:translateY(-100%);min-width:178px;
+    background:rgba(255,255,250,.96);border:1px solid #C7D5CD;border-left:6px solid var(--blue);
+    color:var(--navy);font-size:11px;font-weight:800;letter-spacing:.35px;text-transform:uppercase;
+    padding:7px 11px;border-radius:7px;white-space:nowrap;box-shadow:0 2px 8px rgba(12,35,64,.08);}
+
+  /* dimming / highlight */
+  .node.dim{opacity:.13;}
+  .edge.dim{opacity:.08;}
+  .node.hit.shape{stroke:#B23A48 !important;stroke-width:3.4 !important;}
+
+  /* ---------- Legend & notes ---------- */
+  details.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);overflow:hidden;}
+  details.panel > summary{cursor:pointer;list-style:none;padding:11px 14px;font-size:13px;font-weight:700;
+    display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  details.panel > summary::-webkit-details-marker{display:none;}
+  details.panel > summary::after{content:"▾";color:var(--muted);transition:.2s;}
+  details.panel[open] > summary::after{transform:rotate(180deg);}
+  details.panel > summary:hover{background:#F7FAFC;}
+  .panel-body{padding:0 14px 14px;font-size:13px;line-height:1.65;}
+  .keys{display:flex;flex-wrap:wrap;gap:8px 18px;}
+  .keys span{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;}
+  .swatch{width:22px;height:14px;border:1.6px solid var(--navy);background:#e5eef8;display:inline-block;}
+  .swatch.par{background:#edf6f3;border-color:var(--teal);transform:none;clip-path:polygon(0% 0%,100% 0%,100% 65%,72% 100%,28% 35%,0% 65%);}
+  .swatch.dec{width:16px;height:16px;transform:rotate(45deg);background:#fff4dc;border-color:#936818;}
+  .swatch.term{background:var(--navy);border-radius:8px;}
+  .swatch.ret{width:24px;height:0;border:0;border-top:2px solid var(--red);}
+  .panel-body ul{margin:0 0 10px;padding-left:18px;}
+  footer{text-align:center;font-size:11.5px;color:#8a8672;padding:2px 0 10px;}
+
+  @media (max-width:640px){
+    .app{padding:8px;gap:8px;}
+    header.top{grid-template-columns:1fr;}
+    .top-actions{justify-content:flex-start;flex-wrap:wrap;}
+    .stage{height:62vh;}
+    .minimap{display:none;}
+    .group + .group{border-left:0;padding-left:0;}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none !important;}}
+  .brand-tools{display:grid;justify-items:end;gap:8px}
+  .logo-slot{border:1px dashed currentColor;border-radius:8px;padding:8px 12px;font-size:11px;font-weight:700;letter-spacing:.08em}
+  .logo-slot img{display:block;max-width:136px;max-height:36px;object-fit:contain}
+  @media (max-width:490px){header.top{grid-template-columns:minmax(0,1fr)}.brand-tools{grid-row:1}.top-actions{flex-wrap:wrap}}
+  @page{size:A4 landscape;margin:8mm}
+  @media print{
+    .app{padding:0;min-height:0}
+    header.top{color:var(--ink);background:#fff;border:1px solid var(--line);grid-template-columns:minmax(0,1fr) auto}
+    header.top p{color:var(--muted)}
+    .toolbar,.top-actions,.hint,.minimap,.zoom-fab,.lane-labels{display:none}
+    .stage{height:auto;min-height:0;aspect-ratio:3;box-shadow:none}
+    .stage .lane-tag{display:block}
+    .stage .dim{opacity:1}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+<header class="top">
+  <div style="min-width:0">
+    <div style="font-size:11px;font-weight:700;letter-spacing:1.5px;opacity:.75;margin-bottom:3px;">
+      <span id="company-name">NOME EMPRESA</span> · FLUXOGRAMA DE RAIAS
+    </div>
+    <h1 style="margin:0;">NOME DO PROCESSO</h1>
+    <p style="margin:2px 0 0;">CONTEÚDO PROVISÓRIO · Arraste para navegar</p>
+  </div>
+  <div class="brand-tools">
+    <span id="logo-slot" class="logo-slot">LOGO AQUI</span>
+    <div class="top-actions">
+    <button class="btn ghost" id="btn-full" type="button">⛶ Tela cheia</button>
+    <button class="btn ghost" id="btn-print" type="button">⎙ Imprimir</button>
+  </div>
+  </div>
+</header>
+
+<div class="toolbar" role="toolbar" aria-label="Controles do fluxograma">
+  <div class="group search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Buscar atividade, documento, etapa…" aria-label="Buscar no fluxograma">
+    <button class="clear" id="q-clear" type="button" aria-label="Limpar busca" hidden>×</button>
+  </div>
+  <div class="group">
+    <span class="hits" id="hits" aria-live="polite"></span>
+  </div>
+  <div class="group" id="etapas">
+    <span class="label">Etapa</span>
+    <button class="btn" data-etapa="all" aria-pressed="true" type="button">Todas</button>
+  </div>
+  <div class="group">
+    <span class="label">Zoom</span>
+    <button class="btn" id="zoom-out" type="button" aria-label="Diminuir zoom">−</button>
+    <span class="zoomval" id="zoomval">100%</span>
+    <button class="btn" id="zoom-in" type="button" aria-label="Aumentar zoom">+</button>
+    <button class="btn" id="fit" type="button">Ajustar</button>
+    <button class="btn" id="reset" type="button">Início</button>
+  </div>
+</div>
+
+<div class="stage" id="stage" tabindex="0" role="application"
+     aria-label="Fluxograma interativo: arraste para mover, use os botões de zoom">
+<svg id="svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 440" preserveAspectRatio="xMinYMin meet" font-family="Barlow, Segoe UI, Arial, sans-serif">
+<defs>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6 Z" fill="#425875"/></marker>
+  <marker id="arrow-red" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6 Z" fill="#a83e4e"/></marker>
+</defs>
+<g id="viewport">
+<rect data-lane="1" x="0" y="16" width="1320" height="136" fill="#f6f8fb" stroke="#cdd6e2"/>
+<text x="16" y="38" font-size="13" font-weight="700" fill="#253349">RAIA 01 · ÁREA EXEMPLO 01</text>
+<rect data-lane="2" x="0" y="152" width="1320" height="136" fill="#eff3f8" stroke="#cdd6e2"/>
+<text x="16" y="174" font-size="13" font-weight="700" fill="#253349">RAIA 02 · ÁREA EXEMPLO 02</text>
+<rect data-lane="3" x="0" y="288" width="1320" height="136" fill="#f6f8fb" stroke="#cdd6e2"/>
+<text x="16" y="310" font-size="13" font-weight="700" fill="#253349">RAIA 03 · ÁREA EXEMPLO 03</text>
+<path d="M 280 84 H 340" fill="none" stroke="#425875" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 530 84 H 558 V 220 H 590" fill="none" stroke="#425875" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 780 220 H 820" fill="none" stroke="#425875" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 990 220 H 1015 V 356 H 1040" fill="none" stroke="#425875" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<path d="M 905 260 V 279 H 685 V 254" fill="none" stroke="#a83e4e" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arrow-red)"/>
+<path d="M 1195 356 H 1215" fill="none" stroke="#425875" stroke-width="1.8" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<text x="1008" y="208" text-anchor="middle" font-size="14" font-weight="650" fill="#253349">Sim</text>
+<text x="815" y="275" text-anchor="middle" font-size="14" font-weight="650" fill="#a83e4e">Não · ajustar</text>
+<rect x="160" y="50" width="120" height="68" rx="34" fill="#425875" stroke="#425875" stroke-width="1.5"/>
+<text x="220" y="89" text-anchor="middle" font-size="14" font-weight="650" fill="#fff">Início</text>
+<rect x="340" y="50" width="190" height="68" rx="8" fill="#e5eef8" stroke="#526b8b" stroke-width="1.5"/>
+<text x="435" y="79" text-anchor="middle" font-size="14" font-weight="650" fill="#253349">[Etapa 1] · A01</text>
+<text x="435" y="99" text-anchor="middle" font-size="14" font-weight="650" fill="#253349">Atividade exemplo</text>
+<path d="M 590 186 H 780 V 242 C 715 269 655 238 590 254 Z" fill="#edf6f3" stroke="#4a7c72" stroke-width="1.5"/>
+<text x="685" y="212" text-anchor="middle" font-size="14" font-weight="650" fill="#253349">[Etapa 2] · A02</text>
+<text x="685" y="232" text-anchor="middle" font-size="14" font-weight="650" fill="#253349">Documento exemplo</text>
+<polygon points="905,180 990,220 905,260 820,220" fill="#fff4dc" stroke="#936818" stroke-width="1.5"/>
+<text x="905" y="215" text-anchor="middle" font-size="14" font-weight="650" fill="#253349">[Etapa 2] · A03</text>
+<text x="905" y="234" text-anchor="middle" font-size="14" font-weight="650" fill="#253349">Aprovado?</text>
+<rect x="1040" y="322" width="155" height="68" rx="8" fill="#e5eef8" stroke="#526b8b" stroke-width="1.5"/>
+<text x="1117" y="350" text-anchor="middle" font-size="14" font-weight="650" fill="#253349">[Etapa 3] · A04</text>
+<text x="1117" y="370" text-anchor="middle" font-size="14" font-weight="650" fill="#253349">Saída exemplo</text>
+<rect x="1215" y="322" width="98" height="68" rx="34" fill="#425875" stroke="#425875" stroke-width="1.5"/>
+<text x="1264" y="361" text-anchor="middle" font-size="14" font-weight="650" fill="#fff">Fim</text>
+</g>
+</svg>
+  <div class="lane-labels" id="lane-labels" aria-hidden="true"></div>
+  <div class="hint" id="hint">✋ Segure e arraste para navegar · role para mover · Ctrl/⌘ + roda = zoom</div>
+  <div class="minimap" id="minimap" title="Clique para navegar"><canvas id="mmcanvas"></canvas><div class="win" id="mmwin"></div></div>
+  <div class="zoom-fab">
+    <button class="btn" id="fab-in" type="button" aria-label="Aumentar zoom">+</button>
+    <button class="btn" id="fab-out" type="button" aria-label="Diminuir zoom">−</button>
+  </div>
+</div>
+
+<details class="panel" open>
+  <summary>Legenda de símbolos</summary>
+  <div class="panel-body keys">
+    <span><i class="swatch"></i> Atividade</span>
+    <span><i class="swatch par"></i> Documentos utilizados no processo</span>
+    <span><i class="swatch dec"></i> Decisão</span>
+    <span><i class="swatch term"></i> Início / fim</span>
+    <span><i class="swatch ret"></i> Retorno (Não / correção)</span>
+  </div>
+</details>
+
+<details class="panel">
+  <summary>Como ler o fluxograma</summary>
+  <div class="panel-body">
+    <ul>
+      <li>Cada raia representa uma área ou um papel responsável.</li>
+      <li>Use os códigos A01 a A04 para localizar as atividades correspondentes no memorial.</li>
+      <li>As setas indicam a sequência. Na decisão, “Sim” segue para a saída e “Não” retorna para ajuste.</li>
+    </ul>
+  </div>
+</details>
+
+<footer>MODELO BASE · TEXTO EXEMPLO PARA NOTAS E OBSERVAÇÕES</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var svg = document.getElementById('svg');
+  var vp = document.getElementById('viewport');
+  var stage = document.getElementById('stage');
+  var bounds = svg.viewBox.baseVal;
+  var VBW = bounds.width, VBH = bounds.height;
+
+  // Identidade da empresa. Use um caminho relativo, URL ou data URI para a logo.
+  var brand = { name: 'NOME EMPRESA', logo: '' };
+  document.getElementById('company-name').textContent = brand.name;
+  if (brand.logo) {
+    var logo = new Image();
+    logo.alt = brand.name;
+    logo.onload = function(){ document.getElementById('logo-slot').replaceChildren(logo); };
+    logo.src = brand.logo;
+  }
+
+  /* ---------- classify elements ---------- */
+  var lanes = [], laneTags = [], nodes = [], edges = [];
+  Array.prototype.forEach.call(vp.children, function(el){
+    var t = el.tagName.toLowerCase();
+    if (t === 'rect' && el.hasAttribute('data-lane')) { lanes.push(el); return; }
+    if (t === 'text' && parseFloat(el.getAttribute('x')) < 40) { el.classList.add('lane-tag'); laneTags.push(el); return; }
+    if (t === 'path' && (el.getAttribute('fill') === 'none' || el.hasAttribute('marker-end'))) {
+      el.classList.add('edge'); edges.push(el); return;
+    }
+    if (t === 'path' || t === 'rect' || t === 'polygon') {
+      el.classList.add('shape');
+      if (t === 'path') el.classList.add('document-shape');
+      else if (t === 'polygon') el.classList.add('decision-shape');
+      else if (parseFloat(el.getAttribute('rx') || 0) >= 30) el.classList.add('terminal-shape');
+      else el.classList.add('activity-shape');
+      nodes.push({shape:el, texts:[], box:null}); return;
+    }
+    if (t === 'text') { // attach to last node whose bbox contains it
+      var x = parseFloat(el.getAttribute('x')), y = parseFloat(el.getAttribute('y'));
+      for (var i = nodes.length - 1; i >= 0; i--) {
+        var b = nodes[i].box || (nodes[i].box = nodes[i].shape.getBBox());
+        if (x >= b.x - 6 && x <= b.x + b.width + 6 && y >= b.y - 12 && y <= b.y + b.height + 12) {
+          nodes[i].texts.push(el); return;
+        }
+      }
+      edges.push(el); el.classList.add('edge');
+    }
+  });
+  nodes.forEach(function(n){
+    n.box = n.box || n.shape.getBBox();
+    n.label = n.texts.map(function(t){ return t.textContent; }).join(' ');
+    var m = /\[Etapa\s*(\d+)\]/i.exec(n.label);
+    n.etapa = m ? m[1] : null;
+    n.els = [n.shape].concat(n.texts);
+    n.els.forEach(function(e){ e.classList.add('node'); });
+    n.texts.forEach(function(e){ e.classList.add('node-text'); });
+    if (n.shape.classList.contains('terminal-shape')) {
+      n.texts.forEach(function(e){ e.classList.add('terminal-text'); });
+    }
+  });
+
+  /* ---------- HTML lane labels (constant size, pinned left) ---------- */
+  var laneBox = document.getElementById('lane-labels'), laneChips = [];
+  laneTags.forEach(function(tg){
+    var el = document.createElement('span');
+    el.textContent = tg.textContent.replace(/^RAIA\s*—\s*/, '');
+    laneBox.appendChild(el);
+    laneChips.push({el: el, y: parseFloat(tg.getAttribute('y'))});
+  });
+
+  /* ---------- etapa filter buttons ---------- */
+  var etapasBox = document.getElementById('etapas');
+  var etapaList = [];
+  nodes.forEach(function(n){ if (n.etapa && etapaList.indexOf(n.etapa) < 0) etapaList.push(n.etapa); });
+  etapaList.sort();
+  etapaList.forEach(function(e){
+    var b = document.createElement('button');
+    b.className = 'btn'; b.type = 'button'; b.dataset.etapa = e; b.textContent = e;
+    b.setAttribute('aria-pressed','false'); etapasBox.appendChild(b);
+  });
+  var activeEtapa = 'all', query = '';
+
+  function applyFilter(){
+    var hits = 0, q = query.trim().toLowerCase();
+    var anyFilter = (activeEtapa !== 'all') || q.length > 0;
+    nodes.forEach(function(n){
+      var okE = activeEtapa === 'all' || n.etapa === activeEtapa;
+      var okQ = !q || n.label.toLowerCase().indexOf(q) >= 0;
+      var on = okE && okQ;
+      if (on && anyFilter) hits++;
+      n.els.forEach(function(el){
+        el.classList.toggle('dim', anyFilter && !on);
+        el.classList.toggle('hit', !!q && on);
+      });
+    });
+    edges.forEach(function(el){ el.classList.toggle('dim', anyFilter); });
+    var h = document.getElementById('hits');
+    h.textContent = anyFilter ? hits + (hits === 1 ? ' item' : ' itens') : '';
+  }
+  etapasBox.addEventListener('click', function(ev){
+    var b = ev.target.closest('button[data-etapa]'); if (!b) return;
+    activeEtapa = b.dataset.etapa;
+    Array.prototype.forEach.call(etapasBox.querySelectorAll('button'), function(x){
+      x.setAttribute('aria-pressed', String(x === b));
+    });
+    applyFilter();
+    if (activeEtapa !== 'all') focusMatches();
+  });
+  var input = document.getElementById('q'), clearBtn = document.getElementById('q-clear');
+  input.addEventListener('input', function(){
+    query = input.value; clearBtn.hidden = !query; applyFilter();
+    if (query.length > 2) focusMatches();
+  });
+  clearBtn.addEventListener('click', function(){ input.value=''; query=''; clearBtn.hidden=true; applyFilter(); input.focus(); });
+
+  /* ---------- pan & zoom ---------- */
+  var scale = 1, tx = 0, ty = 0, MIN = 0.05, MAX = 3;
+  function syncViewBox(){
+    var r = stage.getBoundingClientRect();
+    svg.setAttribute('viewBox', '0 0 ' + Math.max(1, r.width) + ' ' + Math.max(1, r.height));
+  }
+  function render(){
+    vp.setAttribute('transform', 'translate(' + tx + ',' + ty + ') scale(' + scale + ')');
+    var s = size(), offX = -tx / scale;
+    var left = Math.min(0, offX), right = Math.max(VBW, (s.w - tx) / scale);
+    laneChips.forEach(function(c){
+      var top = ty + c.y * scale;
+      c.el.style.top = top + 'px';
+      c.el.style.display = (top > 6 && top < s.h + 20) ? '' : 'none';
+    });
+    lanes.forEach(function(r){ r.setAttribute('x', left); r.setAttribute('width', right - left); });
+    document.getElementById('zoomval').textContent = Math.round(scale * 100) + '%';
+    drawWindow();
+  }
+  function size(){ var r = stage.getBoundingClientRect(); return {w:r.width, h:r.height}; }
+  function fitScale(){ var s = size(); return Math.min(s.w / VBW, s.h / VBH); }
+  function clamp(){
+    var s = size(), w = VBW * scale, h = VBH * scale, pad = 60;
+    if (w <= s.w) tx = (s.w - w) / 2; else tx = Math.min(pad, Math.max(s.w - w - pad, tx));
+    if (h <= s.h) ty = (s.h - h) / 2; else ty = Math.min(pad, Math.max(s.h - h - pad, ty));
+  }
+  function setScale(next, cx, cy){
+    next = Math.max(MIN, Math.min(MAX, next));
+    var s = size(); cx = cx == null ? s.w/2 : cx; cy = cy == null ? s.h/2 : cy;
+    var k = next / scale;
+    tx = cx - (cx - tx) * k; ty = cy - (cy - ty) * k; scale = next;
+    clamp(); render();
+  }
+  function fit(){ syncViewBox(); scale = Math.min(MAX, fitScale() * 0.98); tx = 0; ty = 0; clamp(); render(); }
+  function home(){ syncViewBox(); scale = Math.min(1, Math.max(fitScale(), (size().h - 24) / VBH)); tx = 20; ty = 0; clamp(); render(); }
+
+  /* drag */
+  var dragging = false, sx = 0, sy = 0, stx = 0, sty = 0, moved = false;
+  var pointers = new Map(), pinchDist = 0, pinchScale = 1;
+  stage.addEventListener('pointerdown', function(e){
+    if (e.target.closest('.minimap') || e.target.closest('.zoom-fab')) return;
+    pointers.set(e.pointerId, e);
+    stage.setPointerCapture(e.pointerId);
+    if (pointers.size === 1){ dragging = true; moved = false; sx = e.clientX; sy = e.clientY; stx = tx; sty = ty; stage.classList.add('grabbing'); }
+    else if (pointers.size === 2){ dragging = false; var p = Array.from(pointers.values()); pinchDist = Math.hypot(p[0].clientX-p[1].clientX, p[0].clientY-p[1].clientY); pinchScale = scale; }
+  });
+  stage.addEventListener('pointermove', function(e){
+    if (!pointers.has(e.pointerId)) return;
+    pointers.set(e.pointerId, e);
+    if (pointers.size === 2){
+      var p = Array.from(pointers.values());
+      var d = Math.hypot(p[0].clientX-p[1].clientX, p[0].clientY-p[1].clientY);
+      if (pinchDist > 0){
+        var r = stage.getBoundingClientRect();
+        setScale(pinchScale * d / pinchDist, (p[0].clientX+p[1].clientX)/2 - r.left, (p[0].clientY+p[1].clientY)/2 - r.top);
+      }
+      return;
+    }
+    if (!dragging) return;
+    var dx = e.clientX - sx, dy = e.clientY - sy;
+    if (Math.abs(dx) + Math.abs(dy) > 4){ moved = true; hideHint(); }
+    tx = stx + dx; ty = sty + dy; clamp(); render();
+  });
+  function endPointer(e){
+    pointers.delete(e.pointerId);
+    if (pointers.size < 2) pinchDist = 0;
+    if (pointers.size === 0){ dragging = false; stage.classList.remove('grabbing'); }
+  }
+  stage.addEventListener('pointerup', endPointer);
+  stage.addEventListener('pointercancel', endPointer);
+  stage.addEventListener('pointerleave', endPointer);
+
+  stage.addEventListener('wheel', function(e){
+    e.preventDefault();
+    var r = stage.getBoundingClientRect();
+    if (e.ctrlKey || e.metaKey){ setScale(scale * Math.pow(0.999, e.deltaY * 2), e.clientX - r.left, e.clientY - r.top); }
+    else { tx -= (e.shiftKey ? e.deltaY : e.deltaX || e.deltaY); ty -= e.shiftKey ? 0 : e.deltaY * 0.35; clamp(); render(); }
+    hideHint();
+  }, {passive:false});
+
+  stage.addEventListener('keydown', function(e){
+    var step = 90;
+    if (e.key === 'ArrowRight'){ tx -= step; } else if (e.key === 'ArrowLeft'){ tx += step; }
+    else if (e.key === 'ArrowDown'){ ty -= step; } else if (e.key === 'ArrowUp'){ ty += step; }
+    else if (e.key === '+' || e.key === '='){ setScale(scale * 1.2); return; }
+    else if (e.key === '-'){ setScale(scale / 1.2); return; }
+    else if (e.key === '0'){ fit(); return; }
+    else return;
+    e.preventDefault(); clamp(); render(); hideHint();
+  });
+
+  function focusMatches(){
+    var vis = nodes.filter(function(n){ return !n.shape.classList.contains('dim'); });
+    if (!vis.length) return;
+    var minX = Math.min.apply(null, vis.map(function(n){ return n.box.x; }));
+    var maxX = Math.max.apply(null, vis.map(function(n){ return n.box.x + n.box.width; }));
+    var s = size();
+    tx = s.w/2 - ((minX + maxX)/2) * scale;
+    clamp(); render();
+  }
+
+  /* buttons */
+  document.getElementById('zoom-in').onclick = document.getElementById('fab-in').onclick = function(){ setScale(scale * 1.25); };
+  document.getElementById('zoom-out').onclick = document.getElementById('fab-out').onclick = function(){ setScale(scale / 1.25); };
+  document.getElementById('fit').onclick = fit;
+  document.getElementById('reset').onclick = function(){ input.value=''; query=''; clearBtn.hidden=true; activeEtapa='all';
+    Array.prototype.forEach.call(etapasBox.querySelectorAll('button'), function(x){ x.setAttribute('aria-pressed', String(x.dataset.etapa==='all')); });
+    applyFilter(); home(); };
+  document.getElementById('btn-print').onclick = function(){ window.print(); };
+  window.addEventListener('beforeprint', function(){
+    svg.setAttribute('viewBox', '0 0 ' + VBW + ' ' + VBH);
+    vp.removeAttribute('transform');
+    lanes.forEach(function(lane){ lane.setAttribute('x', 0); lane.setAttribute('width', VBW); });
+  });
+  window.addEventListener('afterprint', function(){ syncViewBox(); render(); });
+  document.getElementById('btn-full').onclick = function(){
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (stage.requestFullscreen) stage.requestFullscreen().catch(function(){});
+    else if (stage.webkitRequestFullscreen) stage.webkitRequestFullscreen();
+  };
+  document.addEventListener('fullscreenchange', function(){ setTimeout(fit, 60); });
+
+  /* hint */
+  var hint = document.getElementById('hint'), hintT = setTimeout(hideHint, 6000);
+  function hideHint(){ clearTimeout(hintT); hint.classList.add('hidden'); }
+
+  /* ---------- minimap ---------- */
+  var mm = document.getElementById('minimap'), cv = document.getElementById('mmcanvas'), win = document.getElementById('mmwin');
+  function drawMap(){
+    var r = mm.getBoundingClientRect();
+    cv.width = r.width * 2; cv.height = r.height * 2;
+    var ctx = cv.getContext('2d'), k = Math.min(cv.width / VBW, cv.height / VBH);
+    ctx.clearRect(0,0,cv.width,cv.height);
+    ctx.fillStyle = '#EEF2F6'; ctx.fillRect(0,0,cv.width,cv.height);
+    nodes.forEach(function(n){
+      ctx.fillStyle = n.shape.getAttribute('fill') || '#ccc';
+      ctx.fillRect(n.box.x*k, n.box.y*k, Math.max(2, n.box.width*k), Math.max(2, n.box.height*k));
+    });
+    mm._k = k;
+  }
+  function drawWindow(){
+    if (!mm._k) return;
+    var s = size(), k = mm._k;
+    win.style.left = (-tx / scale * k / 2) + 'px';
+    win.style.top = (-ty / scale * k / 2) + 'px';
+    win.style.width = (s.w / scale * k / 2) + 'px';
+    win.style.height = (s.h / scale * k / 2) + 'px';
+  }
+  mm.addEventListener('pointerdown', function(e){
+    var r = mm.getBoundingClientRect(), k = mm._k / 2;
+    var s = size();
+    tx = -((e.clientX - r.left) / k) * scale + s.w / 2;
+    ty = -((e.clientY - r.top) / k) * scale + s.h / 2;
+    clamp(); render(); hideHint();
+  });
+
+  window.addEventListener('resize', function(){ syncViewBox(); clamp(); drawMap(); render(); });
+  syncViewBox(); drawMap(); home();
+})();
+</script>
+</body>
+</html>
