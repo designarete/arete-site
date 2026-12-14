@@ -1,0 +1,83 @@
+ARETÊ | REUSABLE OKR DASHBOARD PROMPT
+
+Adapt the attached approved OKR dashboard for a new company. Work directly from the latest complete HTML file, including the four visible charts and direct PDF download. Deliver a working standalone HTML file. Preserve the approved design and behavior across clients.
+
+PROJECT INPUTS
+
+Company display name: [COMPANY]
+Planning year: [YEAR]
+Client design system or brand guide: [FILE OR LINK]
+Client logo: [SVG OR PNG]
+Annual mission and OKR data: [FILES OR PASTED DATA]
+Departments and display order: [LIST OR DERIVE FROM DATA]
+Language and locale: Brazilian Portuguese, pt-BR, unless specified otherwise
+Additional client requirements: [OPTIONAL]
+
+Read all attachments before asking questions. Use the approved HTML as the source of truth for structure, interactions, calculations and export behavior. Use the new client's materials for branding and business content. Treat unfilled placeholders as missing inputs. If the reference HTML is missing, request it before proceeding. Ask one concise set of questions only for essential gaps or conflicting information that prevents a faithful adaptation.
+
+1. PRESERVE THE APPROVED LAYOUT
+
+Keep the existing section order, dimensions, typography hierarchy, spacing, card proportions, responsive behavior and visual density. Preserve the original desktop objective column and horizontal KR carousel, including its arrows. Keep the Aretê attribution, logo, footer and disclaimer. Use the client's approved typeface if supplied and check that it fits the original layout.
+
+Keep these sections in the same order, with the existing Portuguese labels:
+
+• Header with client branding, planning year and Aretê credit.
+• Visão geral: mission, attainment, annual and quarterly controls, followed by the four KPI cards for objectives, KRs with results, KRs at risk and completed actions.
+• Gráficos: four charts visible by default in a 2 × 2 desktop grid, stacked on small screens. Keep the collapse and expand control. Never hide the charts behind tabs.
+• Departamentos: department cards, attainment, ownership, support and open actions.
+• Tarefas e impressão: department and period selectors, printable HTML and direct PDF download.
+• Mapa de objetivos: department filters, action visibility toggle, legend, objective summaries, local period selectors, KR cards and associated actions.
+• Calculation methodology and Aretê footer.
+
+Do not add new navigation, reorder sections or replace the carousel with a grid. Keep the existing read-only behavior. Preserve subtle animations for bars and icons and respect reduced-motion preferences.
+
+2. APPLY THE NEW BRAND
+
+Use the existing CLIENTE configuration and CSS variables. Map the supplied design system to principal, escura, secundaria, destaque, apoio, textoSuave, fundo, superficie, borda, trilha, risco, alerta and sucesso. Choose accessible foreground colors for each background. Keep status colors meaningful and pair them with labels or values.
+
+Embed the supplied client logo in the standalone file, preserving its proportions and transparency. Replace the original client logo in every fallback, including AP.LOGO_A, the print template and PDF generation. An empty CLIENTE.logo can restore the previous client's logo. Remove that fallback or replace it with the new asset. Keep the separate Aretê branding unchanged.
+
+Audit hardcoded colors, embedded assets, inline styles, icons, chart legends, hover states and export styles. Assign suitable department icons in the existing stroke style. Preserve the original visual hierarchy for short and long company names.
+
+3. REPLACE ALL BUSINESS DATA
+
+Replace the original RAW data completely. Use the existing field names and relationships:
+
+• missao: annual mission.
+• okr_objetivos: unique ID, title, explanation, strategic area, owner, department and order.
+• okr_krs: unique ID, objective ID, title, quarter, baseline, target, unit, measurement direction, responsible person, owning department, supporting departments, deadline, source and order.
+• acoes: unique ID, KR ID, task, responsible person, department, deadline and status.
+• checkins: KR ID, recorded result, timestamp, quarter and optional comment, following the reference schema.
+
+Map the new inputs to the existing internal values for measurement direction (maior, menor, marco) and action status (a_fazer, fazendo, feito). Preserve valid zero values. Never invent targets, owners, dates, progress, check-ins or historical trends. For missing optional data, use an appropriate Portuguese empty state. If the client requests a blank template, initialize empty collections and show meaningful empty states.
+
+Use one department list across AP.DEPTOS, calculations, filters, icons, form options and exports. Include support-only departments. Remove previous department names that do not apply. Validate all IDs and links. Report unresolved references or ambiguous mappings before treating the result as final.
+
+Update the year everywhere it affects the planning cycle, including page title, header, quarter boundaries, default deadlines, date controls, labels, filenames, print HTML and PDF headers and footers. Keep genuine historical dates from the new client's source data. Use Brazilian number and date formatting, preserving the source units and currency.
+
+4. KEEP THE OKR LOGIC AND INTERACTIONS
+
+Preserve the reference formulas, rounding, direction rules, milestone handling, latest valid check-in selection and aggregation methods. Keep the global annual and quarterly controls synchronized with the summary, charts, departments and initial period of each objective. Allow local quarter changes within a single objective. Preserve independent export filters.
+
+Keep the four charts connected to the actual dataset:
+
+• KRs por objetivo: compare KR counts and distinguish recorded from unrecorded results.
+• Saúde dos KRs: show the ring chart with Sem lançamento, 0–25%, 26–55%, 56–79%, 80–99% and 100%. Keep missing results separate from measured zeroes. Retain the note explaining the reference KPI's treatment of unrecorded KRs.
+• KRs por departamento: compare owning and supporting roles. Explain why department counts can overlap.
+• Ações por objetivo: display stacked counts for A fazer, Fazendo and Feitas using actions linked to the selected period. Preserve the note distinguishing this from the annual action KPI.
+
+Preserve clickable chart rows and their navigation to the relevant objective or filtered map. Keep filters, arrows, toggles and selectors keyboard accessible. Use real values for all bar lengths and percentages. Never display false progress for a zero or empty value.
+
+5. PRESERVE BOTH EXPORTS
+
+Keep Lista A4 (HTML) and Baixar PDF. Generate an actual downloadable PDF directly in the browser using the embedded PDF library. Keep all required dependencies and license notices inside the file. Do not substitute a print dialog for the PDF button.
+
+Both exports must honor the same area and quarter or full-year selection, ownership and support rules, task ordering and empty states. Start each department on a new A4 page in the PDF. Include the client logo, selected period, objectives, KR targets, results, owners, tasks, due dates, statuses and checkboxes. Preserve page numbering, repeated headings on continuation pages and readable wrapping. Prevent clipped text, overlapping rows and blank trailing pages.
+
+6. VERIFY AND DELIVER
+
+Open the final file in a browser. Test desktop and mobile widths, all four quarters, annual view, department filters, chart links, carousel arrows, local period overrides, action visibility and chart collapse. Check empty periods and long labels. Reconcile displayed totals with the source data. Download and inspect both export formats for one department and for all departments. Verify accented characters, page breaks and filenames.
+
+Search the final HTML and generated exports for residual Colombina or MAF branding, old business data, embedded client assets and outdated planning-year references. Remove all unintended leftovers, including hidden content. Verify that the file works offline without external services or console errors.
+
+Return one complete, self-contained file named HTML.html with embedded CSS, JavaScript, logos, chart logic and PDF dependencies. Keep the source file unchanged. Provide the download link and a short handoff in Brazilian Portuguese stating what was adapted and any missing inputs or unverified behavior. Do not claim tests you did not run.
