@@ -1,6 +1,19 @@
 ARETÊ | Planejamento de Demandas e Estruturação da Modelagem de Negócio
 
-Adapt the attached approved OKR dashboard for a new company. Work directly from the latest complete HTML file, including the four visible charts and direct PDF download. Deliver a working standalone HTML file. Preserve the approved design and behavior across clients.
+Adapt the attached strategic demand planning dashboard for a new company. Work directly from the latest complete HTML file, including the four visible charts and direct PDF download. Deliver a working standalone HTML file. Preserve the approved design and behavior across clients.
+
+CLIENT-FACING LANGUAGE (MANDATORY)
+
+Use the OKR framework only as an internal planning method. Present the deliverable as “Planejamento de Demandas e Estruturação da Modelagem de Negócio”, so clients see a strategic demand plan with priorities, demands, owners, deadlines and follow-up.
+
+Use these terms consistently in Brazilian Portuguese:
+• Cycle mission → Direcionamento estratégico.
+• Objective / Objectives → Prioridade estratégica / Prioridades estratégicas (or Prioridade / Prioridades in compact labels).
+• Key Result / KR → Demanda / Demandas. Number demand cards “Demanda 01”, “Demanda 02”, and so on.
+• Check-in → Registro de resultado or Atualização da demanda.
+• Task → Ação.
+
+Never expose “OKR”, “KR”, “Key Result”, “resultado-chave”, “objetivo” as a category label, or “check-in” in the client-facing material. Audit the dashboard, charts, badges, filters, forms, tooltips, accessibility labels, methodology text, browser title, example data shown to the client, and exported HTML and PDF. Internal data keys and identifiers may keep their original names to preserve compatibility.
 
 PROJECT INPUTS
 
@@ -8,7 +21,7 @@ Company display name: [COMPANY]
 Planning year: [YEAR]
 Client design system or brand guide: [FILE OR LINK]
 Client logo: [SVG OR PNG]
-Annual mission and OKR data: [FILES OR PASTED DATA]
+Annual strategic direction and demand data: [FILES OR PASTED DATA]
 Departments and display order: [LIST OR DERIVE FROM DATA]
 Language and locale: Brazilian Portuguese, pt-BR, unless specified otherwise
 Additional client requirements: [OPTIONAL]
@@ -26,7 +39,7 @@ Keep these sections in the same order, with the existing Portuguese labels:
 • Gráficos: four charts visible by default in a 2 × 2 desktop grid, stacked on small screens. Keep the collapse and expand control. Never hide the charts behind tabs.
 • Departamentos: department cards, attainment, ownership, support and open actions.
 • Tarefas e impressão: department and period selectors, printable HTML and direct PDF download.
-• Mapa de objetivos: department filters, action visibility toggle, legend, objective summaries, local period selectors, KR cards and associated actions.
+• Mapa de demandas: department filters, action visibility toggle, legend, objective summaries, local period selectors, KR cards and associated actions.
 • Calculation methodology and Aretê footer.
 
 Do not add new navigation, reorder sections or replace the carousel with a grid. Keep the existing read-only behavior. Preserve subtle animations for bars and icons and respect reduced-motion preferences.
@@ -55,16 +68,16 @@ Use one department list across AP.DEPTOS, calculations, filters, icons, form opt
 
 Update the year everywhere it affects the planning cycle, including page title, header, quarter boundaries, default deadlines, date controls, labels, filenames, print HTML and PDF headers and footers. Keep genuine historical dates from the new client's source data. Use Brazilian number and date formatting, preserving the source units and currency.
 
-4. KEEP THE OKR LOGIC AND INTERACTIONS
+4. KEEP THE CALCULATIONS AND INTERACTIONS
 
 Preserve the reference formulas, rounding, direction rules, milestone handling, latest valid check-in selection and aggregation methods. Keep the global annual and quarterly controls synchronized with the summary, charts, departments and initial period of each objective. Allow local quarter changes within a single objective. Preserve independent export filters.
 
 Keep the four charts connected to the actual dataset:
 
-• KRs por objetivo: compare KR counts and distinguish recorded from unrecorded results.
-• Saúde dos KRs: show the ring chart with Sem lançamento, 0–25%, 26–55%, 56–79%, 80–99% and 100%. Keep missing results separate from measured zeroes. Retain the note explaining the reference KPI's treatment of unrecorded KRs.
-• KRs por departamento: compare owning and supporting roles. Explain why department counts can overlap.
-• Ações por objetivo: display stacked counts for A fazer, Fazendo and Feitas using actions linked to the selected period. Preserve the note distinguishing this from the annual action KPI.
+• Demandas por prioridade: compare KR counts and distinguish recorded from unrecorded results.
+• Situação das demandas: show the ring chart with Sem lançamento, 0–25%, 26–55%, 56–79%, 80–99% and 100%. Keep missing results separate from measured zeroes. Retain the note explaining the reference KPI's treatment of unrecorded KRs.
+• Demandas por departamento: compare owning and supporting roles. Explain why department counts can overlap.
+• Ações por prioridade: display stacked counts for A fazer, Fazendo and Feitas using actions linked to the selected period. Preserve the note distinguishing this from the annual action KPI.
 
 Preserve clickable chart rows and their navigation to the relevant objective or filtered map. Keep filters, arrows, toggles and selectors keyboard accessible. Use real values for all bar lengths and percentages. Never display false progress for a zero or empty value.
 
