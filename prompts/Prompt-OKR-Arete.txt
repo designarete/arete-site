@@ -15,6 +15,8 @@ Use these terms consistently in Brazilian Portuguese:
 
 Never expose “OKR”, “KR”, “Key Result”, “resultado-chave”, “objetivo” as a category label, or “check-in” in the client-facing material. Audit the dashboard, charts, badges, filters, forms, tooltips, accessibility labels, methodology text, browser title, example data shown to the client, and exported HTML and PDF. Internal data keys and identifiers may keep their original names to preserve compatibility.
 
+The supplied dashboard uses generic placeholders and illustrative values. Replace those placeholders with information from the new client’s approved material. If preparing a reusable example, use short field-specific placeholder copy and clearly marked illustrative values. Remove any previous client’s company names, people, business figures, source references and project-specific wording from the dashboard and all exports.
+
 PROJECT INPUTS
 
 Company display name: [COMPANY]
