@@ -1,4 +1,4 @@
-ARETÊ | REUSABLE OKR DASHBOARD PROMPT
+ARETÊ | Planejamento de Demandas e Estruturação da Modelagem de Negócio
 
 Adapt the attached approved OKR dashboard for a new company. Work directly from the latest complete HTML file, including the four visible charts and direct PDF download. Deliver a working standalone HTML file. Preserve the approved design and behavior across clients.
 
