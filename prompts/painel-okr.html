@@ -281,6 +281,10 @@ SOFTWARE.
 .ap :is(h1, h2, .ap-sec-t h3) { font-family: Merriweather, Georgia, serif; }
 .ap .ap-brandbar b { font-family: Merriweather, Georgia, serif; }
 </style>
+<style>
+.ap .ap-k .ap-checklist-track { height:6px; margin:6px 0 8px; animation:none; }
+.ap .ap-checklist-track .ap-fill { animation:none; }
+</style>
 </head>
 <body>
 <div class="ap-snap">Modelo de OKRs · Dados de exemplo</div>
@@ -1514,6 +1518,27 @@ dash.draw('mapa', (el) => {
   if (!objs.data.length) { el.appendChild(AP.el('p', 'ap-note', 'Nenhum objetivo ainda. Crie o primeiro com "+ Objetivo".')); return; }
   const anual = AP.periodo() === 'ANO';
   const dep = AP.fDepto;
+  const porKr = new Map();
+  for (const acao of ac.data) {
+    if (!porKr.has(acao.kr_id)) porKr.set(acao.kr_id, []);
+    porKr.get(acao.kr_id).push(acao);
+  }
+  const progressoAcoes = (lista) => ({
+    total: lista.length,
+    concluidas: lista.filter((acao) => acao.status === 'feito').length
+  });
+  const barraAcoes = (progresso, titulo, detalhe) => {
+    const { total, concluidas } = progresso;
+    const percentual = total ? 100 * concluidas / total : 0;
+    const barra = AP.barra(percentual, CLIENTE.cores.apoio);
+    barra.classList.add('ap-checklist-track');
+    barra.setAttribute('role', 'progressbar');
+    barra.setAttribute('aria-label', titulo);
+    barra.setAttribute('aria-valuemin', '0');
+    barra.setAttribute('aria-valuemax', String(total || 1));
+    barra.setAttribute('aria-valuenow', String(concluidas));
+    detalhe.append(barra, AP.el('span', 'ap-pct', total ? Math.round(percentual) + '%' : '—'));
+  };
   const liga = (k) => !dep || k.depto_dono === dep || (k.deptos_apoio || []).includes(dep);
   for (const o of objs.data) {
     const todos = krs.data.filter((k) => k.objetivo_id === o.objetivo_id);
@@ -1543,12 +1568,10 @@ dash.draw('mapa', (el) => {
     const bg = AP.el('div', 'ap-lane-big');
     AP.laneQ = AP.laneQ || {};
     const selQ = AP.laneQ[o.objetivo_id] || AP.periodo();
-    const op = dash.data('obj_periodo');
-    const opr = AP.ok(op) ? op.data.find((x) => x.objetivo_id === o.objetivo_id && x.periodo === selQ) : null;
-    const pObj = opr ? opr.progresso_pct : null;
-    bg.appendChild(AP.barra(pObj));
-    bg.appendChild(pObj == null ? AP.el('span', 'ap-pct', 'sem KR') : AP.mark(AP.el('span', 'ap-pct', pObj + '%'), 'obj_periodo', 'progresso_pct', 'objetivo_id=' + encodeURIComponent(o.objetivo_id) + '&periodo=' + selQ));
-    bg.appendChild(AP.el('span', 'ap-note', selQ === 'ANO' ? 'no ano' : 'no ' + selQ.slice(1) + 'º tri'));
+    const krsDoPeriodo = todos.filter((k) => selQ === 'ANO' || 'T' + k.trimestre === selQ);
+    const acoesDoObjetivo = krsDoPeriodo.flatMap((k) => porKr.get(k.kr_id) || []);
+    barraAcoes(progressoAcoes(acoesDoObjetivo), 'Ações do objetivo concluídas', bg);
+    bg.appendChild(AP.el('span', 'ap-note', selQ === 'ANO' ? 'das ações no ano' : 'das ações no ' + selQ.slice(1) + 'º tri'));
     lo.appendChild(bg);
     lo.appendChild(AP.linhaMeta(o.responsavel, null, o.depto));
     const bt = AP.el('div', 'ap-btns');
@@ -1594,11 +1617,11 @@ dash.draw('mapa', (el) => {
         kh.appendChild(top);
         kh.appendChild(AP.el('span', 'ap-k-t', k.kr_titulo));
         c.appendChild(kh);
+        const acoesDoKr = porKr.get(k.kr_id) || [];
+        const progressoDoKr = progressoAcoes(acoesDoKr);
         const bar = AP.el('div', 'ap-kr-bar');
-        bar.appendChild(AP.barra(k.progresso_pct, cor));
-        const pct = AP.mark(AP.el('span', 'ap-pct', k.progresso_pct + '%'), 'kr_progresso', 'progresso_pct', 'kr_id=' + encodeURIComponent(k.kr_id));
-        pct.style.color = AP.cor(k.progresso_pct);
-        bar.appendChild(pct);
+        barraAcoes(progressoDoKr, 'Ações concluídas: ' + k.kr_titulo, bar);
+        bar.appendChild(AP.el('span', 'ap-note', 'das ações'));
         c.appendChild(bar);
         c.appendChild(AP.el('span', 'ap-kr-res', 'Meta ' + k.meta_txt + ' · Realizado ' + k.resultado_txt + ' · até ' + k.prazo));
         const deps = AP.el('div', 'ap-deps');
@@ -1607,10 +1630,10 @@ dash.draw('mapa', (el) => {
         if (k.kr_resp) deps.appendChild(AP.el('span', 'ap-note', '· ' + k.kr_resp));
         c.appendChild(deps);
         if (AP.mostrarAcoes) {
-          const acs = ac.data.filter((x) => x.kr_id === k.kr_id).sort((x, y) => (AP.dataBr(x.prazo) || 0) - (AP.dataBr(y.prazo) || 0) || String(x.criado_em || '').localeCompare(String(y.criado_em || '')));
+          const acs = acoesDoKr.slice().sort((x, y) => (AP.dataBr(x.prazo) || 0) - (AP.dataBr(y.prazo) || 0) || String(x.criado_em || '').localeCompare(String(y.criado_em || '')));
           const box = AP.el('div', 'ap-k-acs');
           const bh = AP.el('div', 'ap-k-acs-h');
-          bh.appendChild(AP.el('span', null, 'Ações · ' + acs.filter((x) => x.status === 'feito').length + '/' + acs.length));
+          bh.appendChild(AP.el('span', null, 'Ações · ' + progressoDoKr.concluidas + '/' + progressoDoKr.total));
           bh.appendChild(AP.btn('ap-link', '+ ação', () => AP.abrir('acao', null, { kr: k.kr_id }), 'Nova ação para ' + k.kr_num));
           box.appendChild(bh);
           const ul = AP.el('ul');
